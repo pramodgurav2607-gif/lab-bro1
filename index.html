@@ -31,11 +31,13 @@ header{
   background:#050914;border-bottom:1px solid rgba(255,255,255,.07)
 }
 .brand{display:flex;align-items:center;gap:13px}
-.logo{
-  width:58px;height:52px;display:grid;place-items:center;
-  font-size:29px;font-weight:950;letter-spacing:-4px;color:white;
-  background:linear-gradient(135deg,#24d6ec,#586cff 52%,#bb53ef);
-  clip-path:polygon(0 0,100% 0,80% 28%,100% 48%,80% 100%,50% 73%,20% 100%,0 48%,20% 28%)
+.logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    border-radius: 12px;
 }
 .brand-divider{height:43px;width:2px;background:#e7eaf3}
 .brand-name{font-size:clamp(16px,2.5vw,27px);font-weight:800}
@@ -234,7 +236,7 @@ footer{
 
 <header>
   <div class="brand">
-    <div class="logo">PG</div>
+    <img src="pg-logo.png" alt="PG Logo" class="logo">
     <div class="brand-divider"></div>
     <div>
       <div class="brand-name">ENGINEERING <span>LAB BUDDY</span></div>
