@@ -9,348 +9,223 @@
 <style>
 :root {
   --bg:#050914;
-  --panel:#101b2e;
-  --orange:#ff8a16;
+  --panel:#0c1424;
+  --panel2:#101b2e;
+  --line:rgba(164,190,225,.19);
   --text:#f5f7fc;
   --muted:#aab6ca;
-  --line:rgba(164,190,225,.19);
+  --orange:#ff8a16;
+  --green:#75dc75;
 }
-
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial, sans-serif;
-  line-height:1.55;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;line-height:1.55
 }
 button,input,select{font:inherit}
-
-/* HEADER */
+button{cursor:pointer}
 header{
-  height:75px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:10px 22px;
-  border-bottom:1px solid var(--line);
+  min-height:78px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  padding:10px clamp(13px,4vw,50px);
+  background:#050914;border-bottom:1px solid rgba(255,255,255,.07)
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:13px}
 .logo{
-  width:48px;height:44px;
-  display:grid;place-items:center;
-  font-size:25px;font-weight:900;
-  background:linear-gradient(135deg,#24d6ec,#586cff,#bb53ef);
-  clip-path:polygon(0 0,100% 0,80% 28%,100% 48%,80% 100%,50% 73%,20% 100%,0 48%);
+  width:58px;height:52px;display:grid;place-items:center;
+  font-size:29px;font-weight:950;letter-spacing:-4px;color:white;
+  background:linear-gradient(135deg,#24d6ec,#586cff 52%,#bb53ef);
+  clip-path:polygon(0 0,100% 0,80% 28%,100% 48%,80% 100%,50% 73%,20% 100%,0 48%,20% 28%)
 }
-.divider{height:38px;width:2px;background:white}
-.brand-name{font-size:20px;font-weight:800}
+.brand-divider{height:43px;width:2px;background:#e7eaf3}
+.brand-name{font-size:clamp(16px,2.5vw,27px);font-weight:800}
 .brand-name span{color:var(--orange)}
-.tagline{font-size:12px;color:#ddd;font-style:italic}
+.tagline{font-size:clamp(9px,1.4vw,15px);font-style:italic;color:#d6d9e4}
+main{max-width:1500px;margin:auto;padding:0 clamp(9px,2vw,26px) 35px}
 
-/* PAGE */
-main{max-width:1450px;margin:auto;padding:12px 18px 30px}
-.hidden{display:none!important}
-
-/* HERO */
+/* EQUIPMENT HERO: IMAGE FIRST, TEXT BELOW */
 .hero{
-  min-height:440px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-  border-radius:28px;
-  border:1px solid var(--line);
-  background:linear-gradient(90deg,#030813 0%,rgba(3,8,19,.92) 35%,rgba(3,8,19,.12) 100%),#17243a;
+  display:flex;flex-direction:column;align-items:stretch;
+  margin:12px 0 16px;border:1px solid var(--line);
+  border-radius:25px;overflow:hidden;
+  background:linear-gradient(145deg,#101b31,#050914);
 }
-.hero img{
-  position:absolute;
-  right:0;top:0;
-  width:70%;height:100%;
-  object-fit:cover;
+.hero-img{
+  display:block;width:100%;height:clamp(240px,48vw,520px);
+  object-fit:cover;object-position:center;background:#101b2e;
 }
+.hero-img.off{display:none}
 .hero-copy{
-  position:relative;
-  z-index:2;
-  width:50%;
-  padding:45px;
+  position:relative;width:100%;padding:clamp(22px,4vw,42px);
+  background:linear-gradient(145deg,#101b31,#080f1d);
 }
 .kicker{
-  color:var(--orange);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:2px;
+  font-size:11px;letter-spacing:2px;font-weight:800;
+  color:var(--orange);margin-bottom:12px
 }
 .hero h1{
-  font-size:clamp(38px,5vw,66px);
-  line-height:1.05;
-  margin:15px 0;
-  overflow-wrap:anywhere;
+  font-size:clamp(29px,4.5vw,52px);line-height:1.12;
+  letter-spacing:-1.2px;margin:0 0 13px;font-weight:850
 }
 .hero-desc{
-  color:#d0d8e6;
-  font-size:18px;
-  white-space:pre-line;
+  font-size:clamp(14px,1.6vw,18px);color:#d0d8e6;
+  max-width:900px;margin:0 0 14px;white-space:pre-line
 }
-.rule{width:100px;height:4px;background:var(--orange);margin:18px 0}
+.rule{width:90px;height:4px;border-radius:8px;background:var(--orange);margin:17px 0}
 .equipment-id{
-  display:inline-block;
-  background:#101827;
-  border:1px solid #45536a;
-  border-radius:30px;
-  padding:8px 17px;
-  font-size:14px;
+  display:inline-flex;gap:7px;background:rgba(4,9,20,.8);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:30px;padding:8px 15px;font-size:14px
 }
 .equipment-id strong{color:var(--orange)}
 
-/* META */
+/* METADATA */
 .meta-strip{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  background:#101a2d;
-  border:1px solid var(--line);
-  border-radius:20px;
-  margin:15px 0;
-  padding:14px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:linear-gradient(110deg,#101a2d,#0a1222);
+  border:1px solid var(--line);border-radius:22px;
+  margin-bottom:17px;padding:13px 10px
 }
-.meta-item{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:8px 20px;
-}
-.meta-item+.meta-item{border-left:1px solid #40506a}
+.meta-item{display:flex;align-items:center;gap:13px;padding:6px clamp(8px,2vw,28px);min-width:0}
+.meta-item+.meta-item{border-left:1px solid rgba(205,220,245,.3)}
 .meta-icon{
-  width:44px;height:44px;
-  display:grid;place-items:center;
-  border:1px solid #784a25;
-  border-radius:50%;
-  color:var(--orange);
-  font-size:22px;
+  width:44px;height:44px;flex:0 0 44px;border:1px solid rgba(255,138,22,.25);
+  border-radius:50%;display:grid;place-items:center;color:var(--orange);font-size:23px
 }
-.meta-label{font-size:13px;color:var(--muted)}
-.meta-value{font-weight:bold;overflow-wrap:anywhere}
+.meta-label{font-size:13px;color:#b8c3d5}
+.meta-value{font-size:clamp(13px,1.5vw,17px);font-weight:750;line-height:1.3;overflow-wrap:anywhere}
 
 /* INFORMATION CARDS */
-.content-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{
-  background:linear-gradient(135deg,#111d31,#080f1d);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:22px;
-  min-width:0;
+  position:relative;overflow:hidden;min-width:0;
+  background:linear-gradient(135deg,rgba(17,29,49,.98),rgba(8,15,29,.98));
+  border:1px solid var(--line);border-radius:22px;padding:20px 23px
 }
 .card h2{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:21px;
-  margin:0 0 12px;
+  font-size:clamp(18px,2vw,24px);margin:0 0 11px;
+  display:flex;align-items:center;gap:12px;letter-spacing:-.4px
 }
 .card-icon{
-  width:42px;height:42px;
-  flex:0 0 42px;
-  display:grid;place-items:center;
-  border-radius:50%;
-  background:#302318;
-  color:var(--orange);
-  font-size:22px;
+  width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+  display:grid;place-items:center;font-size:22px;color:var(--orange);
+  background:rgba(255,138,22,.1)
 }
-.card p{color:#e0e6f0;white-space:pre-line;margin:0}
+.card p{font-size:clamp(14px,1.5vw,18px);color:#e0e6f0;margin:0;white-space:pre-line}
 .about{
-  grid-column:1/-1;
-  display:grid;
-  grid-template-columns:1.5fr .9fr;
-  gap:20px;
-  align-items:center;
-  border-left:5px solid var(--orange);
+  grid-column:1/-1;display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(220px,.9fr);
+  gap:20px;align-items:center;min-height:185px;border-left:5px solid var(--orange)
 }
 .diagram{
-  min-height:145px;
-  display:grid;
-  place-items:center;
-  background:#101c30;
-  border:1px solid var(--line);
-  border-radius:17px;
-  overflow:hidden;
-  color:var(--muted);
+  min-height:145px;border:1px solid rgba(177,194,224,.2);
+  border-radius:18px;background:linear-gradient(145deg,#202b43,#0b1323);
+  display:grid;place-items:center;overflow:hidden
 }
-.diagram img{width:100%;height:160px;object-fit:contain}
+.diagram img{width:100%;height:165px;object-fit:contain}
+.diagram span{font-size:13px;color:#8fa2bd;text-align:center;padding:15px}
+.principle,.components{min-height:160px}
+.components{background:linear-gradient(120deg,#0c2340,#0c1426 80%)}
 .procedure{
-  grid-column:1/-1;
-  border-left:5px solid var(--orange);
-  background:linear-gradient(110deg,#111a2b,#0a1425,#102344);
+  grid-column:1/-1;min-height:150px;
+  background:linear-gradient(110deg,#111a2b,#0a1425 70%,#102344);
+  border-left:5px solid rgba(255,138,22,.75)
 }
-.list{list-style:none;padding:0;margin:0}
+.procedure:after{
+  content:"⚙";position:absolute;right:8%;bottom:-85px;
+  font-size:205px;color:rgba(65,130,210,.08);pointer-events:none
+}
+.list{list-style:none;padding:0;margin:0;position:relative;z-index:1}
 .list li{
-  display:flex;
-  gap:11px;
-  margin:8px 0;
-  color:#e5eaf3;
-  white-space:pre-line;
+  display:flex;gap:11px;align-items:flex-start;margin:6px 0;
+  color:#e5eaf3;font-size:clamp(14px,1.45vw,17px);white-space:pre-line
 }
-.tick{color:#75dc75;font-weight:bold}
+.tick{color:var(--green);font-weight:900;font-size:20px;line-height:1.15;flex:0 0 19px}
 .step{
-  width:22px;height:22px;
-  flex:0 0 22px;
-  display:grid;place-items:center;
-  border-radius:50%;
-  background:var(--orange);
-  color:#111;
-  font-size:12px;
-  font-weight:bold;
+  width:21px;height:21px;display:grid;place-items:center;flex:0 0 21px;
+  border-radius:50%;background:var(--orange);color:#10131b;font-size:12px;font-weight:900
 }
-.small{min-height:140px}
-
-/* ACTION BUTTONS */
-.actions{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:15px;
-  padding:25px 0;
+.small{min-height:135px}
+.applications .card-icon{color:#76db70;background:rgba(118,219,112,.1)}
+.safety .card-icon{color:#ff6577;background:rgba(255,75,100,.1)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 28px}
+.action-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:13px;text-decoration:none;
+  font-weight:750;border:1px solid var(--line);color:white;background:#15243a
 }
-.action{
-  min-width:260px;
-  text-align:center;
-  text-decoration:none;
-  border:2px solid #a36cff;
-  border-radius:40px;
-  padding:12px 22px;
-  color:#e5d9ff;
-  font-weight:bold;
-  background:#101329;
-}
-.action.pdf{
-  color:#160d05;
-  border-color:#ff9e17;
-  background:linear-gradient(100deg,#ffb51f,#ff5c0a);
-}
-.action.disabled{opacity:.4;pointer-events:none}
+.action-btn.primary{background:var(--orange);color:#10131b;border-color:var(--orange)}
+.action-btn.disabled{opacity:.4;pointer-events:none}
 
 /* DIRECTORY */
-.directory{padding:25px 0}
-.intro{
-  padding:30px;
-  border-radius:22px;
-  background:radial-gradient(ellipse at 80% 0%,#193b61,transparent 55%),#0d182a;
-  border:1px solid var(--line);
+.section-heading{margin:30px 0 18px}
+.section-heading h2{font-size:clamp(24px,3vw,34px);margin:0}
+.section-heading p{color:var(--muted);margin:5px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{
+  padding:17px;border:1px solid var(--line);border-radius:17px;
+  background:linear-gradient(135deg,#101b2e,#080f1c)
 }
-.intro h1{font-size:clamp(30px,4vw,47px);margin:8px 0}
-.intro p{color:var(--muted)}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:18px 0;
-}
-.stat,.branch,.equipment{
-  background:#101827;
-  border:1px solid var(--line);
-  border-radius:16px;
-}
-.stat{padding:15px}
-.stat strong{display:block;color:var(--orange);font-size:25px}
-.stat small{color:var(--muted)}
-.section-title{margin:30px 0 5px}
-.sub{color:var(--muted)}
-.branch-grid,.equipment-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:12px;
-}
+.stat strong{display:block;font-size:27px;color:var(--orange)}
+.stat span{font-size:13px;color:var(--muted)}
+.branch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin:16px 0 24px}
 .branch{
-  padding:16px;
-  color:white;
-  text-align:left;
+  border:1px solid var(--line);border-radius:16px;padding:15px 10px;
+  background:#101b2e;color:white;text-align:center;font-weight:750
 }
-.branch.active,.branch:hover{border-color:var(--orange)}
-.branch strong,.branch small{display:block}
-.branch small{color:var(--muted);margin-top:5px}
-.filters{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:10px;
-  margin:17px 0;
+.branch.active{border-color:var(--orange);background:#292015;color:#ffb35f}
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:11px;margin:16px 0}
+.filters input,.filters select{
+  width:100%;padding:14px 15px;border-radius:13px;
+  background:#101b2e;color:white;border:1px solid var(--line);outline:none
 }
-.field{
-  width:100%;
-  padding:12px;
-  background:#0b1424;
-  border:1px solid var(--line);
-  border-radius:10px;
-  color:white;
+.equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.equipment-card{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(145deg,#101b2e,#080f1c);cursor:pointer;
+  transition:transform .2s,border-color .2s
 }
-.equipment{overflow:hidden}
-.equipment img{
-  width:100%;height:155px;
-  object-fit:cover;
-  background:#0b1424;
+.equipment-card:hover{transform:translateY(-3px);border-color:var(--orange)}
+.equipment-card img{width:100%;height:185px;object-fit:cover;background:#17243a;display:block}
+.equipment-card-body{padding:16px}
+.equipment-card h3{font-size:17px;line-height:1.3;margin:0 0 9px}
+.equipment-card p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.card-code{font-size:12px;color:var(--orange);font-weight:800}
+.empty,.loading,.error{
+  padding:35px;text-align:center;color:var(--muted);
+  border:1px solid var(--line);border-radius:18px;background:#0c1424
 }
-.equipment-content{padding:15px}
-.code{color:var(--orange);font-size:11px;font-weight:bold}
-.equipment h3{margin:6px 0}
-.equipment p,.meta{color:var(--muted);font-size:13px}
-.view-btn{
-  background:transparent;
-  border:1px solid var(--orange);
-  color:var(--orange);
-  border-radius:8px;
-  padding:9px 12px;
-  font-weight:bold;
+footer{
+  text-align:center;padding:25px 12px;color:#8492a9;
+  border-top:1px solid var(--line);font-size:13px;margin-top:35px
 }
-.loading,.empty,.error{
-  background:#101827;
-  padding:25px;
-  border-radius:14px;
-  text-align:center;
-  color:var(--muted);
-}
-.error{color:#ff9999}
-footer{text-align:center;color:#718098;font-size:11px;padding:20px}
+.hidden{display:none!important}
 
-/* MOBILE DESIGN */
-@media(max-width:700px){
-  header{height:68px;padding:8px 12px}
-  .logo{width:43px;height:40px;font-size:23px}
+/* MOBILE */
+@media(max-width:760px){
+  header{min-height:68px}
+  .logo{width:46px;height:44px;font-size:24px}
   .brand{gap:9px}
-  .brand-name{font-size:16px}
-  .tagline{font-size:9px}
-  main{padding:8px 9px 25px}
-  .hero{
-    min-height:510px;
-    align-items:flex-end;
-    background:linear-gradient(0deg,#030813 0%,rgba(3,8,19,.9) 42%,rgba(3,8,19,.05) 100%),#17243a;
-  }
-  .hero img{
-    width:100%;height:67%;
-    right:0;top:0;
-    object-position:center top;
-  }
-  .hero-copy{width:100%;padding:205px 19px 22px}
-  .hero h1{font-size:clamp(36px,10vw,50px);margin:10px 0}
-  .hero-desc{font-size:15px}
-  .meta-strip{grid-template-columns:1fr;padding:7px 12px}
-  .meta-item{padding:10px 2px}
-  .meta-item+.meta-item{border-left:0;border-top:1px solid #40506a}
-  .meta-icon{width:38px;height:38px;flex-basis:38px}
-  .content-grid{grid-template-columns:1fr;gap:11px}
-  .about{grid-column:auto;grid-template-columns:1fr}
-  .procedure{grid-column:auto}
-  .card{padding:17px}
-  .card h2{font-size:19px}
-  .small{min-height:0}
-  .actions{gap:10px}
-  .action{min-width:100%}
+  .brand-divider{height:37px}
+  .meta-strip{grid-template-columns:1fr;gap:4px}
+  .meta-item{padding:9px 12px}
+  .meta-item+.meta-item{border-left:0;border-top:1px solid rgba(205,220,245,.18)}
+  .content-grid{grid-template-columns:1fr}
+  .about,.procedure{grid-column:auto}
+  .about{grid-template-columns:1fr}
+  .branch-grid{grid-template-columns:repeat(2,1fr)}
+  .equipment-grid{grid-template-columns:1fr 1fr}
+  .equipment-card img{height:140px}
   .filters{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .equipment-grid{grid-template-columns:1fr}
+  .equipment-card img{height:190px}
   .stats{gap:7px}
-  .stat{padding:10px}
-  .stat strong{font-size:21px}
-  .stat small{font-size:10px}
+  .stat{padding:12px}
+  .stat strong{font-size:23px}
+  .hero-img{height:250px}
+  .card{padding:18px}
 }
 </style>
 </head>
@@ -360,142 +235,129 @@ footer{text-align:center;color:#718098;font-size:11px;padding:20px}
 <header>
   <div class="brand">
     <div class="logo">PG</div>
-    <div class="divider"></div>
-    <div class="brand-name">Engineering <span>Lab Buddy</span></div>
+    <div class="brand-divider"></div>
+    <div>
+      <div class="brand-name">ENGINEERING <span>LAB BUDDY</span></div>
+      <div class="tagline">Learn the Tools. Understand the Machines.</div>
+    </div>
   </div>
-  <div class="tagline">Explore • Learn • Excel</div>
 </header>
 
 <main>
-
-<!-- EQUIPMENT DETAIL PAGE -->
-<section id="detailView" class="hidden">
-
-  <section class="hero">
-    <img id="heroImage" class="hidden" alt="">
-    <div class="hero-copy">
-      <div class="kicker">ENGINEERING LAB BUDDY · EQUIPMENT GUIDE</div>
-      <h1 id="heroTitle">Equipment Name</h1>
-      <p id="heroDescription" class="hero-desc"></p>
-      <div class="rule"></div>
-      <div class="equipment-id">Equipment ID: <strong id="heroId">—</strong></div>
+  <section id="directorySection">
+    <div class="section-heading">
+      <h2>Explore Your Laboratory</h2>
+      <p>Discover engineering equipment. Learn how every machine works.</p>
     </div>
-  </section>
 
-  <section class="meta-strip">
-    <div class="meta-item">
-      <div class="meta-icon">⚙</div>
-      <div><div class="meta-label">Branch</div><div id="metaBranch" class="meta-value">—</div></div>
+    <div class="stats">
+      <div class="stat"><strong id="toolCount">—</strong><span>Published Equipment</span></div>
+      <div class="stat"><strong id="branchCount">—</strong><span>Engineering Branches</span></div>
+      <div class="stat"><strong id="categoryCount">—</strong><span>Equipment Categories</span></div>
     </div>
-    <div class="meta-item">
-      <div class="meta-icon">⚗</div>
-      <div><div class="meta-label">Laboratory</div><div id="metaLab" class="meta-value">—</div></div>
+
+    <h3>Explore by Branch</h3>
+    <div id="branchGrid" class="branch-grid"></div>
+
+    <div class="section-heading">
+      <h2>Equipment Directory</h2>
+      <p>Search equipment or select a category.</p>
     </div>
-    <div class="meta-item">
-      <div class="meta-icon">◈</div>
-      <div><div class="meta-label">Category</div><div id="metaCategory" class="meta-value">—</div></div>
-    </div>
-  </section>
-
-  <section class="content-grid">
-
-    <article class="card about">
-      <div>
-        <h2><span class="card-icon">●</span>About This Equipment</h2>
-        <p id="aboutText"></p>
-      </div>
-      <div class="diagram" id="aboutVisual">Equipment diagram</div>
-    </article>
-
-    <article class="card">
-      <h2><span class="card-icon">ϟ</span>Working Principle</h2>
-      <p id="principleText"></p>
-    </article>
-
-    <article class="card">
-      <h2><span class="card-icon">▦</span>Components</h2>
-      <ul id="componentsList" class="list"></ul>
-    </article>
-
-    <article class="card procedure">
-      <h2><span class="card-icon">▤</span>Working Procedure</h2>
-      <ol id="procedureList" class="list"></ol>
-    </article>
-
-    <article class="card small">
-      <h2><span class="card-icon">◎</span>Applications</h2>
-      <ul id="applicationsList" class="list"></ul>
-    </article>
-
-    <article class="card small">
-      <h2><span class="card-icon">✓</span>Safety Precautions</h2>
-      <ul id="safetyList" class="list"></ul>
-    </article>
-
-  </section>
-
-  <div class="actions">
-    <a id="videoButton" class="action disabled" href="#" target="_blank">▶ Watch Video</a>
-    <a id="pdfButton" class="action pdf disabled" href="#" target="_blank">▣ Download PDF</a>
-  </div>
-
-</section>
-
-<!-- EQUIPMENT DIRECTORY -->
-<section id="directoryView" class="directory">
-
-  <div class="intro">
-    <div class="kicker">THE SMARTER WAY TO LEARN</div>
-    <h1>Explore your laboratory.<br>
-      <span style="color:var(--orange)">Understand every machine.</span>
-    </h1>
-    <p>Your digital engineering laboratory companion. Discover equipment, working principles, components and procedures.</p>
-  </div>
-
-  <section class="stats">
-    <div class="stat"><strong id="equipmentCount">—</strong><small>Published Equipment</small></div>
-    <div class="stat"><strong id="branchCount">—</strong><small>Engineering Branches</small></div>
-    <div class="stat"><strong id="categoryCount">—</strong><small>Equipment Categories</small></div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Explore Engineering Branches</h2>
-    <p class="sub">Choose your department to discover its laboratory equipment.</p>
-    <div id="branchGrid" class="branch-grid">
-      <div class="loading">Loading branches...</div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Equipment Directory</h2>
-    <p class="sub">Search and explore published engineering laboratory equipment.</p>
 
     <div class="filters">
-      <input id="searchInput" class="field" placeholder="Search equipment, code, lab...">
-      <select id="branchFilter" class="field"><option value="">All branches</option></select>
-      <select id="categoryFilter" class="field"><option value="">All categories</option></select>
+      <input id="searchInput" type="search" placeholder="Search equipment by name or ID...">
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+      </select>
     </div>
 
-    <div id="resultCount" class="sub">Loading equipment...</div>
     <div id="equipmentGrid" class="equipment-grid">
-      <div class="loading">Connecting to Engineering Lab Buddy...</div>
+      <div class="loading">Loading laboratory equipment...</div>
     </div>
   </section>
 
-</section>
+  <section id="detailSection" class="hidden">
+    <div class="hero">
+      <img id="equipmentImage" class="hero-img" alt="Equipment photograph">
+      <div class="hero-copy">
+        <div class="kicker">ENGINEERING LAB BUDDY · EQUIPMENT GUIDE</div>
+        <h1 id="equipmentName">Equipment Name</h1>
+        <p id="equipmentDescription" class="hero-desc"></p>
+        <div class="rule"></div>
+        <div class="equipment-id">EQUIPMENT ID: <strong id="equipmentID"></strong></div>
+      </div>
+    </div>
 
-<div id="statusBox" class="loading hidden"></div>
+    <div class="meta-strip">
+      <div class="meta-item">
+        <div class="meta-icon">⌘</div>
+        <div><div class="meta-label">Engineering Branch</div><div id="branchName" class="meta-value"></div></div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">⌂</div>
+        <div><div class="meta-label">Laboratory</div><div id="laboratory" class="meta-value"></div></div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">▦</div>
+        <div><div class="meta-label">Category</div><div id="categoryName" class="meta-value"></div></div>
+      </div>
+    </div>
 
+    <div class="content-grid">
+      <article class="card about">
+        <div>
+          <h2><span class="card-icon">✦</span> About This Equipment</h2>
+          <p id="aboutText"></p>
+        </div>
+        <div class="diagram" id="diagramBox">
+          <span>Equipment diagram not provided.</span>
+        </div>
+      </article>
+
+      <article class="card principle">
+        <h2><span class="card-icon">⚙</span> Working Principle</h2>
+        <p id="principleText"></p>
+      </article>
+
+      <article class="card components">
+        <h2><span class="card-icon">▤</span> Main Components</h2>
+        <ul id="componentsList" class="list"></ul>
+      </article>
+
+      <article class="card procedure">
+        <h2><span class="card-icon">➜</span> Working Procedure</h2>
+        <ul id="procedureList" class="list"></ul>
+      </article>
+
+      <article class="card small applications">
+        <h2><span class="card-icon">✓</span> Applications</h2>
+        <ul id="applicationsList" class="list"></ul>
+      </article>
+
+      <article class="card small safety">
+        <h2><span class="card-icon">⚠</span> Safety Precautions</h2>
+        <ul id="safetyList" class="list"></ul>
+      </article>
+    </div>
+
+    <div class="actions">
+      <a id="videoButton" class="action-btn primary" target="_blank" rel="noopener">▶ Watch Video</a>
+      <a id="pdfButton" class="action-btn" target="_blank" rel="noopener">↓ Download PDF</a>
+    </div>
+  </section>
+
+  <div id="pageError" class="error hidden"></div>
 </main>
 
 <footer>
-  ENGINEERING LAB BUDDY · EXPLORE. IDENTIFY. UNDERSTAND. OPERATE.<br>
-  Built for engineering students.
+  ENGINEERING LAB BUDDY · Scan · Learn · Understand
 </footer>
 
 <script>
+/* =================================================
+   GOOGLE APPS SCRIPT CONNECTION
+================================================= */
 
-/* EXISTING APPS SCRIPT CONNECTION */
 const API_URL = "https://script.google.com/macros/s/AKfycbxNQIWwGPgPdC_2S3DaT5xKuqZw5l2fmX4FyWao7pSB9ffGdDIUVK46HtMRQ0j1tfBWug/exec";
 
 let allTools = [];
@@ -503,429 +365,323 @@ let allBranches = [];
 let allCategories = [];
 let selectedBranch = "";
 
-const $ = id => document.getElementById(id);
-const safeText = value => value == null ? "" : String(value).trim();
+/* JSONP REQUEST */
+function loadPublicData() {
+  return new Promise((resolve,reject)=>{
+    const callbackName = "elbCallback_" + Date.now();
 
-function validUrl(value) {
-  try {
-    const url = new URL(String(value || ""));
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
+    const timeout = setTimeout(()=>{
+      cleanup();
+      reject(new Error("The database connection timed out. Please refresh the page."));
+    },20000);
+
+    function cleanup(){
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = function(data){
+      cleanup();
+      resolve(data);
+    };
+
+    const script = document.createElement("script");
+    script.src = API_URL +
+      "?action=publicData&callback=" + callbackName +
+      "&_=" + Date.now();
+
+    script.onerror = ()=>{
+      cleanup();
+      reject(new Error("Unable to connect to the Apps Script database."));
+    };
+
+    document.body.appendChild(script);
+  });
+}
+
+/* HELPERS */
+function value(obj,key){
+  return obj && obj[key] != null ? String(obj[key]).trim() : "";
+}
+
+function safeUrl(url){
+  try{
+    const parsed = new URL(url);
+    return ["http:","https:"].includes(parsed.protocol) ? parsed.href : "";
+  }catch(e){
+    return "";
   }
 }
 
-function isActive(record) {
-  const status = safeText(record.Status).toLowerCase();
-  return !status || status === "active" || status === "published";
+function isPublished(tool){
+  const status = value(tool,"PublicationStatus") ||
+                 value(tool,"Status");
+  return !status || status.toLowerCase() === "published" ||
+         status.toLowerCase() === "active";
 }
 
-function splitItems(value) {
-  return safeText(value)
-    .split(/\r?\n|[•;]/)
-    .map(s => s.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").trim())
+function splitItems(text){
+  return String(text || "")
+    .split(/\r?\n|;/)
+    .map(item=>item.trim())
     .filter(Boolean);
 }
 
-function setText(id, value, fallback = "Information not provided") {
-  $(id).textContent = safeText(value) || fallback;
-}
+function makeList(elementId,text,numbered=false){
+  const element = document.getElementById(elementId);
+  element.innerHTML = "";
+  const items = splitItems(text);
 
-function fillList(id, value, ordered = false) {
-  const list = $(id);
-  list.replaceChildren();
-
-  const items = splitItems(value);
-
-  if (!items.length) {
+  if(!items.length){
     const li = document.createElement("li");
     li.textContent = "Information not provided.";
-    list.appendChild(li);
+    element.appendChild(li);
     return;
   }
 
-  items.forEach((item, index) => {
+  items.forEach((item,index)=>{
     const li = document.createElement("li");
     const marker = document.createElement("span");
-    const text = document.createElement("span");
-
-    marker.className = ordered ? "step" : "tick";
-    marker.textContent = ordered ? index + 1 : "✓";
-    text.textContent = item;
-
-    li.append(marker, text);
-    list.appendChild(li);
+    marker.className = numbered ? "step" : "tick";
+    marker.textContent = numbered ? index+1 : "✓";
+    const content = document.createElement("span");
+    content.textContent = item;
+    li.append(marker,content);
+    element.appendChild(li);
   });
 }
 
-function setAction(id, url) {
-  const button = $(id);
-
-  if (validUrl(url)) {
-    button.href = url;
-    button.classList.remove("disabled");
-  } else {
-    button.href = "#";
-    button.classList.add("disabled");
-  }
-}
-
-function showStatus(message, isError = false) {
-  $("statusBox").textContent = message;
-  $("statusBox").classList.remove("hidden");
-  $("statusBox").style.color = isError ? "#ff9999" : "var(--muted)";
-  $("directoryView").classList.add("hidden");
-  $("detailView").classList.add("hidden");
-}
-
-function showDirectory() {
-  $("statusBox").classList.add("hidden");
-  $("detailView").classList.add("hidden");
-  $("directoryView").classList.remove("hidden");
-}
-
-function showDetail() {
-  $("statusBox").classList.add("hidden");
-  $("directoryView").classList.add("hidden");
-  $("detailView").classList.remove("hidden");
-}
-
-/* LOAD DATA FROM GOOGLE SHEETS */
-function loadPublicData() {
-
-  const equipmentId = new URLSearchParams(window.location.search).get("id");
-
-  if (equipmentId) {
-    showStatus("Loading equipment guide...");
-  }
-
-  const callbackName = "elbCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-  const script = document.createElement("script");
-
-  let completed = false;
-
-  function cleanup() {
-    completed = true;
-    delete window[callbackName];
-    if (script.parentNode) script.remove();
-  }
-
-  window[callbackName] = function(data) {
-
-    if (completed) return;
-    cleanup();
-
-    if (
-      !data ||
-      !Array.isArray(data.tools) ||
-      !Array.isArray(data.branches) ||
-      !Array.isArray(data.categories)
-    ) {
-      showStatus("Invalid or incomplete data received from server.", true);
-      return;
-    }
-
-    allTools = data.tools.filter(isActive);
-    allBranches = data.branches.filter(isActive);
-    allCategories = data.categories.filter(isActive);
-
-    if (equipmentId) {
-      const tool = allTools.find(
-        item => safeText(item.EquipmentID) === safeText(equipmentId)
-      );
-
-      if (tool) {
-        renderEquipmentDetail(tool);
-      } else {
-        showStatus("This QR code does not match a published equipment guide. Please check the QR code or contact your laboratory administrator.", true);
-      }
-      return;
-    }
-
-    showDirectory();
-    renderEverything();
-  };
-
-  script.src =
-    API_URL +
-    "?action=publicData" +
-    (equipmentId ? "&id=" + encodeURIComponent(equipmentId) : "") +
-    "&callback=" + callbackName;
-
-  script.onerror = function() {
-    if (completed) return;
-    cleanup();
-    showStatus("Unable to connect to the equipment database. Check your internet connection and try again.", true);
-  };
-
-  document.body.appendChild(script);
-
-  setTimeout(function() {
-    if (completed) return;
-    cleanup();
-    showStatus("The database is taking too long to respond. Please refresh and try again.", true);
-  }, 20000);
-}
-
-/* INDIVIDUAL EQUIPMENT PAGE */
-function renderEquipmentDetail(tool) {
-
-  showDetail();
-
-  const name = safeText(tool.EquipmentName) || "Equipment Guide";
-  document.title = name + " | Engineering Lab Buddy";
-
-  setText("heroTitle", name);
-  setText("heroDescription", tool.ShortDescription, "Explore this equipment and understand how it works.");
-  setText("heroId", tool.EquipmentID || tool.EquipmentCode, "Not available");
-
-  setText("metaBranch", tool.BranchName);
-  setText("metaLab", tool.Laboratory);
-  setText("metaCategory", tool.CategoryName);
-
-  setText("aboutText", tool.ShortDescription);
-  setText("principleText", tool.WorkingPrinciple);
-
-  fillList("componentsList", tool.Components);
-  fillList("procedureList", tool.WorkingProcedure, true);
-  fillList("applicationsList", tool.Applications);
-  fillList("safetyList", tool.SafetyInformation);
-
-  const imageUrl = tool.ImageURL || tool["Image URL"] || "";
-  const heroImage = $("heroImage");
-
-  if (validUrl(imageUrl)) {
-    heroImage.src = imageUrl;
-    heroImage.alt = name;
-    heroImage.classList.remove("hidden");
-
-    heroImage.onerror = function() {
-      heroImage.classList.add("hidden");
-    };
-  } else {
-    heroImage.classList.add("hidden");
-  }
-
-  const diagramUrl = tool.DiagramURL || tool["Diagram URL"] || "";
-  const visual = $("aboutVisual");
-  visual.replaceChildren();
-
-  if (validUrl(diagramUrl)) {
-    const img = document.createElement("img");
-    img.src = diagramUrl;
-    img.alt = name + " diagram";
-    img.onerror = function() {
-      visual.textContent = "No separate diagram available";
-    };
-    visual.appendChild(img);
-  } else {
-    visual.textContent = "Equipment diagram not provided";
-  }
-
-  setAction("videoButton", tool.VideoURL);
-  setAction("pdfButton", tool.PDFURL);
-
-  window.scrollTo(0, 0);
-}
-
-/* DIRECTORY */
-function renderEverything() {
-
-  $("equipmentCount").textContent = allTools.length;
-  $("branchCount").textContent = allBranches.length;
-  $("categoryCount").textContent = allCategories.length;
-
-  renderBranches();
-  renderFilters();
-  renderEquipment();
-}
-
-function renderBranches() {
-
-  const grid = $("branchGrid");
-  grid.replaceChildren();
-
-  grid.appendChild(
-    createBranchButton("All Branches", "Explore all equipment", "")
-  );
-
-  allBranches.forEach(branch => {
-
-    const id = safeText(branch.BranchID);
-    const name = safeText(branch.BranchName);
-
-    const count = allTools.filter(
-      tool => safeText(tool.BranchID) === id
-    ).length;
-
-    grid.appendChild(
-      createBranchButton(name, count + " equipment guide(s)", id)
-    );
-  });
-}
-
-function createBranchButton(name, description, id) {
-
-  const button = document.createElement("button");
-  button.className = "branch" + (selectedBranch === id ? " active" : "");
-
-  const strong = document.createElement("strong");
-  const small = document.createElement("small");
-
-  strong.textContent = name;
-  small.textContent = description;
-
-  button.append(strong, small);
-
-  button.addEventListener("click", function() {
-    selectedBranch = id;
-    $("branchFilter").value = id;
-    renderBranches();
-    renderEquipment();
-    $("equipmentSection")?.scrollIntoView({behavior:"smooth"});
-  });
-
-  return button;
-}
-
-function renderFilters() {
-
-  const branch = $("branchFilter");
-  const category = $("categoryFilter");
-
-  branch.replaceChildren(new Option("All branches", ""));
-
-  allBranches.forEach(item => {
-    branch.add(new Option(
-      safeText(item.BranchName),
-      safeText(item.BranchID)
-    ));
-  });
-
-  category.replaceChildren(new Option("All categories", ""));
-
-  allCategories.forEach(item => {
-    category.add(new Option(
-      safeText(item.CategoryName),
-      safeText(item.CategoryID)
-    ));
-  });
-}
-
-function renderEquipment() {
-
-  const grid = $("equipmentGrid");
-  grid.replaceChildren();
-
-  const search = $("searchInput").value.trim().toLowerCase();
-  const branch = $("branchFilter").value;
-  const category = $("categoryFilter").value;
-
-  const filtered = allTools.filter(tool => {
-
-    const searchable = [
-      tool.EquipmentName,
-      tool.EquipmentCode,
-      tool.EquipmentID,
-      tool.ShortDescription,
-      tool.BranchName,
-      tool.CategoryName,
-      tool.Laboratory
-    ].map(safeText).join(" ").toLowerCase();
-
-    return (
-      (!search || searchable.includes(search)) &&
-      (!branch || safeText(tool.BranchID) === branch) &&
-      (!category || safeText(tool.CategoryID) === category)
-    );
-  });
-
-  $("resultCount").textContent =
-    filtered.length + " equipment guide(s) found";
-
-  if (!filtered.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "No equipment found. Try another search or filter.";
-    grid.appendChild(empty);
+/* IMAGE */
+function setEquipmentImage(url){
+  const img = document.getElementById("equipmentImage");
+  const safe = safeUrl(url);
+
+  if(!safe){
+    img.classList.add("off");
+    img.removeAttribute("src");
     return;
   }
 
-  filtered.forEach(tool => {
-    grid.appendChild(createEquipmentCard(tool));
-  });
+  img.classList.remove("off");
+  img.onerror = ()=>img.classList.add("off");
+  img.src = safe;
 }
 
-function createEquipmentCard(tool) {
+/* RESOURCE BUTTON */
+function setResourceButton(id,url){
+  const button = document.getElementById(id);
+  const safe = safeUrl(url);
+  button.href = safe || "#";
+  button.classList.toggle("disabled",!safe);
+  button.setAttribute("aria-disabled",String(!safe));
+}
 
-  const card = document.createElement("article");
-  card.className = "equipment";
+/* SHOW EQUIPMENT DETAIL */
+function openEquipmentDetail(tool){
+  document.getElementById("directorySection").classList.add("hidden");
+  document.getElementById("detailSection").classList.remove("hidden");
+  document.getElementById("pageError").classList.add("hidden");
 
-  const imageUrl = tool.ImageURL || tool["Image URL"] || "";
+  document.getElementById("equipmentName").textContent =
+    value(tool,"EquipmentName") || "Equipment";
 
-  if (validUrl(imageUrl)) {
+  document.getElementById("equipmentDescription").textContent =
+    value(tool,"ShortDescription") || "Equipment information";
+
+  document.getElementById("equipmentID").textContent =
+    value(tool,"EquipmentID");
+
+  document.getElementById("branchName").textContent =
+    value(tool,"BranchName") || "Not specified";
+
+  document.getElementById("laboratory").textContent =
+    value(tool,"Laboratory") || "Not specified";
+
+  document.getElementById("categoryName").textContent =
+    value(tool,"CategoryName") || "Not specified";
+
+  document.getElementById("aboutText").textContent =
+    value(tool,"ShortDescription") || "Information not provided.";
+
+  document.getElementById("principleText").textContent =
+    value(tool,"WorkingPrinciple") || "Information not provided.";
+
+  makeList("componentsList",value(tool,"Components"));
+  makeList("procedureList",value(tool,"WorkingProcedure"),true);
+  makeList("applicationsList",value(tool,"Applications"));
+  makeList("safetyList",value(tool,"SafetyInformation"));
+
+  setEquipmentImage(value(tool,"ImageURL"));
+
+  const diagram = document.getElementById("diagramBox");
+  const diagramUrl = safeUrl(value(tool,"DiagramURL"));
+
+  if(diagramUrl){
+    diagram.innerHTML = "";
     const img = document.createElement("img");
-    img.src = imageUrl;
-    img.alt = safeText(tool.EquipmentName);
-    img.loading = "lazy";
-    img.onerror = () => img.remove();
-    card.appendChild(img);
+    img.src = diagramUrl;
+    img.alt = "Equipment diagram";
+    img.onerror = ()=>{
+      diagram.innerHTML = "<span>Equipment diagram not provided.</span>";
+    };
+    diagram.appendChild(img);
+  }else{
+    diagram.innerHTML = "<span>Equipment diagram not provided.</span>";
   }
 
-  const content = document.createElement("div");
-  content.className = "equipment-content";
+  setResourceButton("videoButton",value(tool,"VideoURL"));
+  setResourceButton("pdfButton",value(tool,"PDFURL"));
 
-  const code = document.createElement("div");
-  code.className = "code";
-  code.textContent = safeText(tool.EquipmentCode);
-
-  const title = document.createElement("h3");
-  title.textContent = safeText(tool.EquipmentName);
-
-  const description = document.createElement("p");
-  description.textContent = safeText(tool.ShortDescription);
-
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  meta.textContent =
-    safeText(tool.BranchName) + " · " + safeText(tool.CategoryName);
-
-  const button = document.createElement("button");
-  button.className = "view-btn";
-  button.textContent = "View Complete Guide →";
-
-  button.addEventListener("click", function() {
-    const id = safeText(tool.EquipmentID);
-
-    if (id) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("id", id);
-      window.location.href = url.toString();
-    } else {
-      renderEquipmentDetail(tool);
-    }
-  });
-
-  content.append(code, title, description, meta, button);
-  card.appendChild(content);
-
-  return card;
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* SEARCH AND FILTER EVENTS */
-$("searchInput").addEventListener("input", renderEquipment);
+/* BRANCHES */
+function renderBranches(){
+  const container = document.getElementById("branchGrid");
+  container.innerHTML = "";
 
-$("branchFilter").addEventListener("change", function() {
-  selectedBranch = this.value;
-  renderBranches();
-  renderEquipment();
-});
+  const names = [...new Set(allBranches.map(b=>value(b,"BranchName")).filter(Boolean))];
 
-$("categoryFilter").addEventListener("change", renderEquipment);
+  names.forEach(name=>{
+    const button = document.createElement("button");
+    button.className = "branch" + (selectedBranch===name ? " active" : "");
+    button.textContent = name;
+    button.onclick = ()=>{
+      selectedBranch = selectedBranch===name ? "" : name;
+      renderBranches();
+      renderEquipment();
+    };
+    container.appendChild(button);
+  });
 
-/* START */
-loadPublicData();
+  document.getElementById("branchCount").textContent = names.length;
+}
 
+/* CATEGORIES */
+function renderCategories(){
+  const select = document.getElementById("categoryFilter");
+  select.innerHTML = '<option value="">All Categories</option>';
+
+  const names = [...new Set(allCategories.map(c=>value(c,"CategoryName")).filter(Boolean))];
+
+  names.forEach(name=>{
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+
+  document.getElementById("categoryCount").textContent = names.length;
+}
+
+/* EQUIPMENT DIRECTORY */
+function renderEquipment(){
+  const container = document.getElementById("equipmentGrid");
+  container.innerHTML = "";
+
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+
+  const filtered = allTools.filter(tool=>{
+    const name = value(tool,"EquipmentName").toLowerCase();
+    const id = value(tool,"EquipmentID").toLowerCase();
+    const branch = value(tool,"BranchName");
+    const cat = value(tool,"CategoryName");
+
+    return (!selectedBranch || branch===selectedBranch) &&
+           (!category || cat===category) &&
+           (!query || name.includes(query) || id.includes(query));
+  });
+
+  if(!filtered.length){
+    container.innerHTML = '<div class="empty">No matching equipment found.</div>';
+    return;
+  }
+
+  filtered.forEach(tool=>{
+    const card = document.createElement("article");
+    card.className = "equipment-card";
+    card.onclick = ()=>openEquipmentDetail(tool);
+
+    const img = document.createElement("img");
+    const imageUrl = safeUrl(value(tool,"ImageURL"));
+    img.alt = value(tool,"EquipmentName");
+    img.src = imageUrl || "";
+    img.onerror = ()=>{img.style.display="none";};
+
+    const body = document.createElement("div");
+    body.className = "equipment-card-body";
+
+    const title = document.createElement("h3");
+    title.textContent = value(tool,"EquipmentName");
+
+    const description = document.createElement("p");
+    description.textContent = value(tool,"ShortDescription") ||
+                             value(tool,"BranchName");
+
+    const code = document.createElement("div");
+    code.className = "card-code";
+    code.textContent = value(tool,"EquipmentID");
+
+    body.append(title,description,code);
+    card.append(img,body);
+    container.appendChild(card);
+  });
+}
+
+/* INITIALIZATION */
+async function initializeWebsite(){
+  try{
+    const data = await loadPublicData();
+
+    if(!data || data.success===false){
+      throw new Error(data && data.message ? data.message : "Invalid database response.");
+    }
+
+    allTools = (Array.isArray(data.tools) ? data.tools : [])
+      .filter(isPublished);
+
+    allBranches = Array.isArray(data.branches) ? data.branches : [];
+    allCategories = Array.isArray(data.categories) ? data.categories : [];
+
+    document.getElementById("toolCount").textContent = allTools.length;
+
+    renderBranches();
+    renderCategories();
+    renderEquipment();
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get("id");
+
+    if(requestedId){
+      const tool = allTools.find(t=>
+        value(t,"EquipmentID").toLowerCase() === requestedId.toLowerCase()
+      );
+
+      if(tool){
+        openEquipmentDetail(tool);
+      }else{
+        document.getElementById("directorySection").classList.add("hidden");
+        const error = document.getElementById("pageError");
+        error.textContent = "Equipment not found or not published. Please check the QR code or contact your laboratory administrator.";
+        error.classList.remove("hidden");
+      }
+    }
+
+  }catch(error){
+    console.error(error);
+    document.getElementById("equipmentGrid").innerHTML =
+      '<div class="error">Unable to load equipment. ' +
+      error.message + '</div>';
+  }
+}
+
+/* SEARCH EVENTS */
+document.getElementById("searchInput").addEventListener("input",renderEquipment);
+document.getElementById("categoryFilter").addEventListener("change",renderEquipment);
+
+initializeWebsite();
 </script>
 </body>
 </html>
