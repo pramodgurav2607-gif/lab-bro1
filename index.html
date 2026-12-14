@@ -2,873 +2,351 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080e19">
 <title>Engineering Lab Buddy</title>
 
-<!-- Detect an individual QR link before the page renders -->
 <script>
-(function () {
-  const params = new URLSearchParams(window.location.search);
-  if (params.has("id")) {
+(function(){
+  if(new URLSearchParams(location.search).has("id")){
     document.documentElement.classList.add("qr-mode");
   }
 })();
 </script>
 
 <style>
-:root {
-  --bg: #080e19;
-  --surface: #101a2b;
-  --surface2: #142238;
-  --line: rgba(180,200,230,.15);
-  --text: #f5f7fc;
-  --muted: #a5b3c8;
-  --orange: #ff922e;
-  --orange2: #ffb45e;
-  --green: #77dc88;
-  --red: #ff7180;
+:root{
+  --bg:#080e19;
+  --surface:#101a2b;
+  --surface2:#142238;
+  --line:rgba(180,200,230,.15);
+  --text:#f5f7fc;
+  --muted:#a5b3c8;
+  --orange:#ff922e;
+  --orange2:#ffb45e;
+  --green:#77dc88;
+  --red:#ff7180;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at 15% 0%, rgba(255,146,46,.07), transparent 35%),
-    var(--bg);
-  color: var(--text);
-  font-family: Inter, system-ui, Arial, sans-serif;
-  line-height: 1.55;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 15% 0%,rgba(255,146,46,.07),transparent 35%),var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+  line-height:1.55;
 }
-
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-
-a { color: inherit; }
-
-.hidden { display: none !important; }
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 
 /* HEADER */
-
-.site-header {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 12px clamp(16px,4vw,55px);
-  background: rgba(8,14,25,.94);
-  border-bottom: 1px solid var(--line);
-  position: relative;
-  z-index: 5;
+.site-header{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px clamp(16px,4vw,55px);
+  background:rgba(8,14,25,.97);
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:5;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:43px;height:43px;flex:0 0 43px;
+  border-radius:13px;display:grid;place-items:center;
+  color:#15100a;font-size:22px;font-weight:950;
+  background:linear-gradient(145deg,#ffc078,var(--orange));
+  box-shadow:0 5px 22px rgba(255,146,46,.17);
+}
+.brand-title{font-size:clamp(15px,2vw,21px);font-weight:850;letter-spacing:-.5px;line-height:1.2}
+.brand-title span{color:var(--orange)}
+.brand-subtitle{color:var(--muted);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;margin-top:4px}
+.header-tag{
+  border:1px solid rgba(255,146,46,.28);
+  background:rgba(255,146,46,.08);
+  color:var(--orange2);padding:8px 13px;border-radius:30px;
+  font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
+/* PAGE */
+main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
+
+/* HOMEPAGE HERO */
+.home-hero{
+  position:relative;overflow:hidden;margin:25px 0 28px;
+  padding:clamp(28px,6vw,70px);min-height:280px;
+  border:1px solid var(--line);border-radius:27px;
+  background:radial-gradient(circle at 88% 30%,rgba(255,146,46,.18),transparent 27%),linear-gradient(115deg,#17263d,#0e192b 58%,#18253a);
+}
+.home-hero:after{
+  content:"⚙";position:absolute;right:5%;top:50%;
+  transform:translateY(-50%) rotate(-12deg);
+  font-size:clamp(130px,22vw,280px);
+  color:rgba(255,255,255,.035);pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--orange2);font-size:11px;font-weight:850;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;
+}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--orange)}
+.home-hero h1{font-size:clamp(34px,6vw,65px);line-height:1.04;letter-spacing:-2px;margin:0 0 17px}
+.home-hero h1 span{color:var(--orange)}
+.home-hero p{color:#bdc9da;font-size:clamp(14px,1.7vw,18px);max-width:570px;margin:0}
+.hero-bottom{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero-chip{
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.045);
+  border-radius:30px;padding:8px 13px;color:#dce4ef;font-size:12px;font-weight:650;
 }
 
-.brand-mark {
-  width: 43px;
-  height: 43px;
-  flex: 0 0 43px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  color: #15100a;
-  font-size: 22px;
-  font-weight: 950;
-  background: linear-gradient(145deg, #ffc078, var(--orange));
-  box-shadow: 0 5px 22px rgba(255,146,46,.17);
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0 38px}
+.stat{
+  padding:19px 21px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(135deg,#142239,#0d1728);position:relative;overflow:hidden;
 }
+.stat strong{display:block;font-size:clamp(25px,3vw,34px);color:var(--orange);line-height:1.2}
+.stat span{display:block;margin-top:6px;color:var(--muted);font-size:12px}
 
-.brand-title {
-  font-size: clamp(15px,2vw,21px);
-  font-weight: 850;
-  letter-spacing: -.5px;
-  line-height: 1.2;
-}
-
-.brand-title span { color: var(--orange); }
-
-.brand-subtitle {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  margin-top: 4px;
-}
-
-.header-tag {
-  border: 1px solid rgba(255,146,46,.28);
-  background: rgba(255,146,46,.08);
-  color: var(--orange2);
-  padding: 8px 13px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-/* MAIN LAYOUT */
-
-main {
-  max-width: 1450px;
-  margin: auto;
-  padding: 0 clamp(14px,3vw,35px) 40px;
-}
-
-/* HOME INTRO */
-
-.home-hero {
-  position: relative;
-  overflow: hidden;
-  margin: 25px 0 28px;
-  padding: clamp(28px,6vw,70px);
-  min-height: 280px;
-  border: 1px solid var(--line);
-  border-radius: 27px;
-  background:
-    radial-gradient(circle at 88% 30%, rgba(255,146,46,.18), transparent 27%),
-    linear-gradient(115deg,#17263d,#0e192b 58%,#18253a);
-}
-
-.home-hero:after {
-  content: "⚙";
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%) rotate(-12deg);
-  font-size: clamp(130px,22vw,280px);
-  line-height: 1;
-  color: rgba(255,255,255,.035);
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 760px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--orange2);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.eyebrow:before {
-  content: "";
-  width: 25px;
-  height: 2px;
-  background: var(--orange);
-}
-
-.home-hero h1 {
-  font-size: clamp(34px,6vw,65px);
-  line-height: 1.04;
-  letter-spacing: -2px;
-  margin: 0 0 17px;
-  max-width: 700px;
-}
-
-.home-hero h1 span { color: var(--orange); }
-
-.home-hero p {
-  color: #bdc9da;
-  font-size: clamp(14px,1.7vw,18px);
-  max-width: 570px;
-  margin: 0;
-}
-
-.hero-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 25px;
-}
-
-.hero-chip {
-  border: 1px solid rgba(255,255,255,.13);
-  background: rgba(255,255,255,.045);
-  border-radius: 30px;
-  padding: 8px 13px;
-  color: #dce4ef;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-/* STATISTICS */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 13px;
-  margin: 22px 0 38px;
-}
-
-.stat {
-  padding: 19px 21px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: linear-gradient(135deg,#142239,#0d1728);
-  position: relative;
-  overflow: hidden;
-}
-
-.stat:after {
-  content: "";
-  position: absolute;
-  right: -20px;
-  bottom: -35px;
-  width: 90px;
-  height: 90px;
-  border: 1px solid rgba(255,146,46,.12);
-  border-radius: 50%;
-}
-
-.stat strong {
-  display: block;
-  font-size: clamp(25px,3vw,34px);
-  color: var(--orange);
-  line-height: 1.2;
-}
-
-.stat span {
-  display: block;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* SECTION HEADINGS */
-
-.section-heading {
-  margin: 32px 0 16px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-size: clamp(23px,3vw,32px);
-  letter-spacing: -.8px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  margin: 5px 0 0;
-  font-size: 14px;
-}
+/* SECTIONS */
+.section-heading{margin:32px 0 16px}
+.section-heading h2{margin:0;font-size:clamp(23px,3vw,32px);letter-spacing:-.8px}
+.section-heading p{color:var(--muted);margin:5px 0 0;font-size:14px}
 
 /* BRANCHES */
-
-.branch-grid {
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  gap: 12px;
-  margin: 17px 0 35px;
+.branch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:17px 0 35px}
+.branch{
+  min-height:76px;padding:13px 10px;border:1px solid var(--line);
+  border-radius:17px;color:#eaf0f9;background:linear-gradient(145deg,#142239,#0e1829);
+  text-align:left;font-weight:750;transition:.2s;
 }
-
-.branch {
-  min-height: 76px;
-  padding: 13px 10px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  color: #eaf0f9;
-  background: linear-gradient(145deg,#142239,#0e1829);
-  text-align: left;
-  font-weight: 750;
-  transition: .2s ease;
-}
-
-.branch:before {
-  content: "◈";
-  display: block;
-  color: var(--orange);
-  font-size: 18px;
-  margin-bottom: 5px;
-}
-
-.branch:hover,
-.branch.active {
-  border-color: var(--orange);
-  background: linear-gradient(145deg,#302519,#172033);
-  transform: translateY(-2px);
-}
-
-.branch.active { color: var(--orange2); }
+.branch:before{content:"◈";display:block;color:var(--orange);font-size:18px;margin-bottom:5px}
+.branch:hover,.branch.active{border-color:var(--orange);background:linear-gradient(145deg,#302519,#172033);transform:translateY(-2px)}
+.branch.active{color:var(--orange2)}
 
 /* FILTERS */
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}
+.filters input,.filters select{
+  width:100%;min-width:0;padding:15px 16px;border-radius:14px;
+  color:white;background:#111e31;border:1px solid var(--line);outline:none;
+}
+.filters input:focus,.filters select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,146,46,.09)}
+.filters input::placeholder{color:#8998ad}
+.filters select option{background:#111e31;color:white}
 
-.filters {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 12px;
-  margin: 18px 0;
+/* EQUIPMENT CARDS */
+.equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.equipment-card{
+  min-width:0;overflow:hidden;border:1px solid var(--line);
+  border-radius:19px;background:linear-gradient(145deg,#142239,#0b1525);
+  cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.equipment-card:hover{transform:translateY(-4px);border-color:rgba(255,146,46,.65);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.equipment-card img{width:100%;height:190px;object-fit:cover;display:block;background:#1b2a40}
+.image-placeholder{height:190px;display:grid;place-items:center;color:#8191a8;font-size:35px;background:linear-gradient(145deg,#1a2a40,#111c2e)}
+.equipment-card-body{padding:17px}
+.card-branch{color:var(--orange2);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:850;margin-bottom:8px}
+.equipment-card h3{font-size:17px;line-height:1.35;margin:0 0 9px}
+.equipment-card p{
+  color:var(--muted);font-size:13px;margin:0 0 14px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.card-code{color:var(--orange2);font-size:11px;font-weight:850}
+.card-open{color:#dce5f1;font-size:12px;font-weight:750}
+
+/* LOADING AND ERRORS */
+.loading,.empty,.error{
+  padding:30px 20px;text-align:center;color:var(--muted);
+  border:1px solid var(--line);border-radius:18px;background:#101a2b;
+}
+.detail-loading{
+  margin:28px 0;padding:60px 20px;text-align:center;
+  border:1px solid var(--line);border-radius:22px;background:#101a2b;
+}
+.loader{
+  width:35px;height:35px;margin:0 auto 17px;
+  border:3px solid rgba(255,255,255,.12);border-top-color:var(--orange);
+  border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* DETAIL PAGE */
+.detail-hero{
+  margin:22px 0 17px;border:1px solid var(--line);
+  border-radius:25px;overflow:hidden;background:linear-gradient(145deg,#15243a,#0b1423);
 }
 
-.filters input,
-.filters select {
-  width: 100%;
-  min-width: 0;
-  padding: 15px 16px;
-  border-radius: 14px;
-  color: white;
-  background: #111e31;
-  border: 1px solid var(--line);
-  outline: none;
+/* IMPORTANT: IMAGE IS SEPARATE AND NEVER CROPPED */
+.detail-image-wrap{
+  width:100%;
+  min-height:260px;
+  height:clamp(280px,48vw,560px);
+  padding:16px;
+  background:linear-gradient(145deg,#1b2b42,#0c1728);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
 }
-
-.filters input:focus,
-.filters select:focus {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(255,146,46,.09);
+.detail-image-wrap img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
 }
+.detail-image-wrap img.off{display:none}
+.no-image{color:#8394aa;text-align:center;padding:20px;font-size:14px}
 
-.filters input::placeholder { color: #8998ad; }
-
-.filters select option {
-  background: #111e31;
-  color: white;
+.detail-copy{
+  padding:clamp(21px,4vw,39px);
+  background:radial-gradient(circle at 100% 0%,rgba(255,146,46,.08),transparent 35%),#111d30;
+  border-top:1px solid var(--line);
 }
-
-/* EQUIPMENT GRID */
-
-.equipment-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 16px;
+.detail-kicker{color:var(--orange2);font-size:10px;font-weight:850;letter-spacing:2px;margin-bottom:11px}
+.detail-copy h1{margin:0 0 13px;font-size:clamp(29px,5vw,49px);line-height:1.1;letter-spacing:-1.3px}
+.detail-description{max-width:900px;margin:0;color:#c2cede;font-size:clamp(14px,1.6vw,17px);white-space:pre-line}
+.detail-id{
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 14px;
+  border:1px solid rgba(255,146,46,.3);background:rgba(255,146,46,.08);
+  border-radius:30px;font-size:12px;color:#e8edf5;
 }
-
-.equipment-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-  background: linear-gradient(145deg,#142239,#0b1525);
-  cursor: pointer;
-  transition: transform .22s,border-color .22s,box-shadow .22s;
-}
-
-.equipment-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255,146,46,.65);
-  box-shadow: 0 12px 32px rgba(0,0,0,.2);
-}
-
-.equipment-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  display: block;
-  background: #1b2a40;
-}
-
-.image-placeholder {
-  height: 190px;
-  display: grid;
-  place-items: center;
-  color: #8191a8;
-  font-size: 35px;
-  background: linear-gradient(145deg,#1a2a40,#111c2e);
-}
-
-.equipment-card-body { padding: 17px; }
-
-.card-branch {
-  color: var(--orange2);
-  font-size: 10px;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  font-weight: 850;
-  margin-bottom: 8px;
-}
-
-.equipment-card h3 {
-  font-size: 17px;
-  line-height: 1.35;
-  margin: 0 0 9px;
-}
-
-.equipment-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0 0 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-
-.card-code {
-  color: var(--orange2);
-  font-size: 11px;
-  font-weight: 850;
-}
-
-.card-open {
-  color: #dce5f1;
-  font-size: 12px;
-  font-weight: 750;
-}
-
-/* DETAIL LOADING / ERRORS */
-
-.loading,
-.empty,
-.error {
-  padding: 30px 20px;
-  text-align: center;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #101a2b;
-}
-
-.detail-loading {
-  margin: 28px 0;
-  padding: 60px 20px;
-  text-align: center;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #101a2b;
-}
-
-.loader {
-  width: 35px;
-  height: 35px;
-  margin: 0 auto 17px;
-  border: 3px solid rgba(255,255,255,.12);
-  border-top-color: var(--orange);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* DETAIL HERO */
-
-.detail-hero {
-  margin: 22px 0 17px;
-  border: 1px solid var(--line);
-  border-radius: 25px;
-  overflow: hidden;
-  background: linear-gradient(145deg,#15243a,#0b1423);
-}
-
-.detail-image-wrap {
-  width: 100%;
-  height: clamp(230px,43vw,490px);
-  background: linear-gradient(145deg,#1b2b42,#0c1728);
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.detail-image-wrap img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.detail-image-wrap img.off { display: none; }
-
-.no-image {
-  color: #8394aa;
-  text-align: center;
-  padding: 20px;
-  font-size: 14px;
-}
-
-.detail-copy {
-  padding: clamp(21px,4vw,39px);
-  background:
-    radial-gradient(circle at 100% 0%,rgba(255,146,46,.08),transparent 35%),
-    #111d30;
-}
-
-.detail-kicker {
-  color: var(--orange2);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 2px;
-  margin-bottom: 11px;
-}
-
-.detail-copy h1 {
-  margin: 0 0 13px;
-  font-size: clamp(29px,5vw,49px);
-  line-height: 1.1;
-  letter-spacing: -1.3px;
-}
-
-.detail-description {
-  max-width: 900px;
-  margin: 0;
-  color: #c2cede;
-  font-size: clamp(14px,1.6vw,17px);
-  white-space: pre-line;
-}
-
-.detail-id {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-  padding: 8px 14px;
-  border: 1px solid rgba(255,146,46,.3);
-  background: rgba(255,146,46,.08);
-  border-radius: 30px;
-  font-size: 12px;
-  color: #e8edf5;
-}
-
-.detail-id strong { color: var(--orange2); }
+.detail-id strong{color:var(--orange2)}
 
 /* DETAIL METADATA */
-
-.meta-strip {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 0;
-  margin-bottom: 17px;
-  padding: 13px 9px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(110deg,#142239,#0e192b);
+.meta-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin-bottom:17px;padding:13px 9px;border:1px solid var(--line);
+  border-radius:20px;background:linear-gradient(110deg,#142239,#0e192b);
 }
-
-.meta-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 9px clamp(8px,2vw,23px);
+.meta-item{display:flex;align-items:center;gap:12px;min-width:0;padding:9px clamp(8px,2vw,23px)}
+.meta-item+.meta-item{border-left:1px solid var(--line)}
+.meta-icon{
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+  border-radius:13px;color:var(--orange);background:rgba(255,146,46,.1);font-size:19px;
 }
+.meta-label{color:var(--muted);font-size:11px}
+.meta-value{font-size:14px;font-weight:800;overflow-wrap:anywhere;line-height:1.3}
 
-.meta-item + .meta-item {
-  border-left: 1px solid var(--line);
+/* INFORMATION CARDS */
+.content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info-card{
+  min-width:0;position:relative;overflow:hidden;padding:21px 22px;
+  border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(140deg,#142239,#0d1728);
 }
-
-.meta-icon {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  color: var(--orange);
-  background: rgba(255,146,46,.1);
-  font-size: 19px;
+.info-card h2{display:flex;align-items:center;gap:11px;font-size:clamp(17px,2vw,21px);margin:0 0 13px}
+.info-icon{
+  width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;
+  border-radius:12px;color:var(--orange);background:rgba(255,146,46,.1);font-size:19px;
 }
-
-.meta-label {
-  color: var(--muted);
-  font-size: 11px;
+.info-card p{margin:0;color:#d6dfec;font-size:14px;white-space:pre-line}
+.about-card{
+  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,.85fr);
+  gap:20px;align-items:center;border-left:4px solid var(--orange);
 }
-
-.meta-value {
-  font-size: 14px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-  line-height: 1.3;
+.diagram{
+  min-height:145px;overflow:hidden;border:1px solid var(--line);
+  border-radius:15px;background:#0b1525;display:grid;place-items:center;
 }
-
-/* DETAIL INFORMATION */
-
-.content-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 14px;
+.diagram img{width:100%;height:180px;object-fit:contain}
+.diagram span{color:#8192a9;font-size:12px;text-align:center;padding:15px}
+.procedure-card{grid-column:1/-1;border-left:4px solid rgba(255,146,46,.8)}
+.procedure-card:after{
+  content:"⚙";position:absolute;right:5%;bottom:-75px;
+  font-size:180px;color:rgba(255,255,255,.025);pointer-events:none;
 }
-
-.info-card {
-  min-width: 0;
-  position: relative;
-  overflow: hidden;
-  padding: 21px 22px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(140deg,#142239,#0d1728);
+.info-list{list-style:none;padding:0;margin:0;position:relative;z-index:1}
+.info-list li{display:flex;align-items:flex-start;gap:11px;margin:9px 0;color:#dce5f0;font-size:14px;white-space:pre-line}
+.tick{color:var(--green);font-weight:900;flex:0 0 17px}
+.step{
+  width:21px;height:21px;flex:0 0 21px;display:grid;place-items:center;
+  border-radius:50%;background:var(--orange);color:#15100a;font-size:11px;font-weight:900;
 }
-
-.info-card h2 {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: clamp(17px,2vw,21px);
-  letter-spacing: -.4px;
-  margin: 0 0 13px;
-}
-
-.info-icon {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  color: var(--orange);
-  background: rgba(255,146,46,.1);
-  font-size: 19px;
-}
-
-.info-card p {
-  margin: 0;
-  color: #d6dfec;
-  font-size: 14px;
-  white-space: pre-line;
-}
-
-.about-card {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: minmax(0,1.5fr) minmax(200px,.85fr);
-  gap: 20px;
-  align-items: center;
-  border-left: 4px solid var(--orange);
-}
-
-.diagram {
-  min-height: 145px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: #0b1525;
-  display: grid;
-  place-items: center;
-}
-
-.diagram img {
-  width: 100%;
-  height: 160px;
-  object-fit: contain;
-}
-
-.diagram span {
-  color: #8192a9;
-  font-size: 12px;
-  text-align: center;
-  padding: 15px;
-}
-
-.procedure-card {
-  grid-column: 1/-1;
-  border-left: 4px solid rgba(255,146,46,.8);
-}
-
-.procedure-card:after {
-  content: "⚙";
-  position: absolute;
-  right: 5%;
-  bottom: -75px;
-  font-size: 180px;
-  color: rgba(255,255,255,.025);
-  pointer-events: none;
-}
-
-.info-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.info-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  margin: 9px 0;
-  color: #dce5f0;
-  font-size: 14px;
-  white-space: pre-line;
-}
-
-.tick {
-  color: var(--green);
-  font-weight: 900;
-  flex: 0 0 17px;
-}
-
-.step {
-  width: 21px;
-  height: 21px;
-  flex: 0 0 21px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--orange);
-  color: #15100a;
-  font-size: 11px;
-  font-weight: 900;
-}
-
-.applications-card .info-icon {
-  color: var(--green);
-  background: rgba(119,220,136,.1);
-}
-
-.safety-card .info-icon {
-  color: var(--red);
-  background: rgba(255,113,128,.1);
-}
+.applications-card .info-icon{color:var(--green);background:rgba(119,220,136,.1)}
+.safety-card .info-icon{color:var(--red);background:rgba(255,113,128,.1)}
 
 /* RESOURCE BUTTONS */
-
-.actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 11px;
-  margin: 21px 0 30px;
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin:21px 0 30px}
+.action-btn{
+  min-width:155px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 19px;border:1px solid var(--line);border-radius:13px;
+  background:#17263d;color:white;text-decoration:none;font-size:13px;font-weight:800;transition:.2s;
 }
-
-.action-btn {
-  min-width: 155px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 13px 19px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #17263d;
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 800;
-  transition: .2s;
-}
-
-.action-btn.primary {
-  background: var(--orange);
-  color: #17110a;
-  border-color: var(--orange);
-}
-
-.action-btn:hover { transform: translateY(-2px); }
-
-.action-btn.disabled {
-  opacity: .4;
-  pointer-events: none;
-}
+.action-btn.primary{background:var(--orange);color:#17110a;border-color:var(--orange)}
+.action-btn:hover{transform:translateY(-2px)}
+.action-btn.disabled{opacity:.4;pointer-events:none}
 
 /* FOOTER */
-
-footer {
-  margin-top: 30px;
-  padding: 25px 15px;
-  text-align: center;
-  border-top: 1px solid var(--line);
-  color: #8291a7;
-  font-size: 11px;
-  letter-spacing: 1px;
+footer{
+  margin-top:30px;padding:25px 15px;text-align:center;
+  border-top:1px solid var(--line);color:#8291a7;font-size:11px;letter-spacing:1px;
 }
+footer strong{color:var(--orange2)}
 
-footer strong { color: var(--orange2); }
-
-/* QR MODE: NEVER SHOW THE DIRECTORY */
-
-html.qr-mode #directorySection {
-  display: none !important;
-}
-
-html.qr-mode #detailSection,
-html.qr-mode #pageError,
-html.qr-mode #detailLoading {
-  display: none;
-}
-
-html.qr-mode #detailLoading.loading-visible {
-  display: block;
-}
+/* QR PAGE VISIBILITY FIX */
+html.qr-mode #directorySection{display:none!important}
+html.qr-mode #detailLoading{display:none!important}
+html.qr-mode #detailLoading.loading-visible{display:block!important}
+html.qr-mode #detailSection:not(.hidden){display:block!important}
+html.qr-mode #detailSection.hidden{display:none!important}
+html.qr-mode #pageError:not(.hidden){display:block!important}
 
 /* RESPONSIVE */
-
-@media(max-width:850px) {
-  .equipment-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .branch-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .about-card { grid-template-columns: 1fr; }
+@media(max-width:850px){
+  .equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branch-grid{grid-template-columns:repeat(3,1fr)}
+  .about-card{grid-template-columns:1fr}
 }
+@media(max-width:600px){
+  .site-header{min-height:66px;padding:10px 14px}
+  .brand-mark{width:38px;height:38px;flex-basis:38px}
+  .brand-subtitle{font-size:8px;letter-spacing:1px}
+  .header-tag{font-size:9px;padding:7px 9px}
+  main{padding-left:12px;padding-right:12px}
+  .home-hero{margin-top:16px;min-height:275px;padding:27px 21px;border-radius:21px}
+  .home-hero h1{letter-spacing:-1.2px}
+  .stats{gap:8px;margin-bottom:28px}
+  .stat{padding:13px 10px;border-radius:14px}
+  .stat span{font-size:10px}
+  .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .branch{min-height:65px;border-radius:14px}
+  .filters{grid-template-columns:1fr;gap:9px}
+  .equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .equipment-card{border-radius:15px}
+  .equipment-card img,.image-placeholder{height:135px}
+  .equipment-card-body{padding:12px}
+  .equipment-card h3{font-size:14px}
+  .equipment-card p{font-size:11px}
+  .card-open{font-size:10px}
 
-@media(max-width:600px) {
-  .site-header { min-height: 66px; padding: 10px 14px; }
-  .brand-mark { width: 38px; height: 38px; flex-basis: 38px; }
-  .brand-subtitle { font-size: 8px; letter-spacing: 1px; }
-  .header-tag { font-size: 9px; padding: 7px 9px; }
-
-  main { padding-left: 12px; padding-right: 12px; }
-
-  .home-hero {
-    margin-top: 16px;
-    min-height: 275px;
-    padding: 27px 21px;
-    border-radius: 21px;
+  /* Mobile detail image: full object visible */
+  .detail-hero{margin-top:14px;border-radius:19px}
+  .detail-image-wrap{
+    height:300px;
+    min-height:240px;
+    padding:12px;
   }
-
-  .home-hero h1 { letter-spacing: -1.2px; }
-
-  .stats { gap: 8px; margin-bottom: 28px; }
-  .stat { padding: 13px 10px; border-radius: 14px; }
-  .stat span { font-size: 10px; }
-
-  .branch-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-  .branch { min-height: 65px; border-radius: 14px; }
-
-  .filters { grid-template-columns: 1fr; gap: 9px; }
-  .equipment-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .equipment-card { border-radius: 15px; }
-  .equipment-card img,.image-placeholder { height: 135px; }
-  .equipment-card-body { padding: 12px; }
-  .equipment-card h3 { font-size: 14px; }
-  .equipment-card p { font-size: 11px; }
-  .card-open { font-size: 10px; }
-
-  .detail-hero { margin-top: 14px; border-radius: 19px; }
-  .detail-image-wrap { height: 260px; }
-  .detail-copy { padding: 23px 19px; }
-  .detail-copy h1 { font-size: 30px; }
-
-  .meta-strip { grid-template-columns: 1fr; padding: 7px; }
-  .meta-item { padding: 11px; }
-  .meta-item + .meta-item {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .content-grid { grid-template-columns: 1fr; }
-  .about-card,.procedure-card { grid-column: auto; }
-  .info-card { padding: 19px; }
-  .actions { gap: 8px; }
-  .action-btn { flex: 1; min-width: 130px; }
+  .detail-image-wrap img{object-fit:contain}
+  .detail-copy{padding:23px 19px}
+  .detail-copy h1{font-size:30px}
+  .meta-strip{grid-template-columns:1fr;padding:7px}
+  .meta-item{padding:11px}
+  .meta-item+.meta-item{border-left:0;border-top:1px solid var(--line)}
+  .content-grid{grid-template-columns:1fr}
+  .about-card,.procedure-card{grid-column:auto}
+  .info-card{padding:19px}
+  .actions{gap:8px}
+  .action-btn{flex:1;min-width:130px}
 }
-
-@media(max-width:370px) {
-  .equipment-grid { grid-template-columns: 1fr; }
-  .equipment-card img,.image-placeholder { height: 185px; }
-  .header-tag { display: none; }
+@media(max-width:370px){
+  .equipment-grid{grid-template-columns:1fr}
+  .equipment-card img,.image-placeholder{height:185px}
+  .header-tag{display:none}
 }
 </style>
 </head>
@@ -888,171 +366,122 @@ html.qr-mode #detailLoading.loading-visible {
 
 <main>
 
-  <!-- MAIN DIRECTORY -->
-  <section id="directorySection">
-
-    <section class="home-hero">
-      <div class="hero-content">
-        <div class="eyebrow">YOUR DIGITAL LABORATORY GUIDE</div>
-        <h1>Explore. Learn.<br><span>Understand Engineering.</span></h1>
-        <p>
-          Your smart laboratory companion. Explore engineering equipment,
-          understand working principles and discover how machines work.
-        </p>
-        <div class="hero-bottom">
-          <span class="hero-chip">✦ Equipment Guides</span>
-          <span class="hero-chip">⚙ Working Principles</span>
-          <span class="hero-chip">⌕ Easy Exploration</span>
-        </div>
+<section id="directorySection">
+  <section class="home-hero">
+    <div class="hero-content">
+      <div class="eyebrow">YOUR DIGITAL LABORATORY GUIDE</div>
+      <h1>Explore. Learn.<br><span>Understand Engineering.</span></h1>
+      <p>Your smart laboratory companion. Explore engineering equipment, understand working principles and discover how machines work.</p>
+      <div class="hero-bottom">
+        <span class="hero-chip">✦ Equipment Guides</span>
+        <span class="hero-chip">⚙ Working Principles</span>
+        <span class="hero-chip">⌕ Easy Exploration</span>
       </div>
-    </section>
-
-    <div class="stats">
-      <div class="stat">
-        <strong id="toolCount">—</strong>
-        <span>Published Equipment</span>
-      </div>
-      <div class="stat">
-        <strong id="branchCount">—</strong>
-        <span>Engineering Branches</span>
-      </div>
-      <div class="stat">
-        <strong id="categoryCount">—</strong>
-        <span>Equipment Categories</span>
-      </div>
-    </div>
-
-    <div class="section-heading">
-      <h2>Explore by Branch</h2>
-      <p>Choose your engineering department to discover its equipment.</p>
-    </div>
-
-    <div id="branchGrid" class="branch-grid"></div>
-
-    <div class="section-heading">
-      <h2>Equipment Directory</h2>
-      <p>Find equipment by name, ID or category.</p>
-    </div>
-
-    <div class="filters">
-      <input id="searchInput" type="search"
-        placeholder="⌕  Search equipment or ID...">
-      <select id="categoryFilter">
-        <option value="">All Categories</option>
-      </select>
-    </div>
-
-    <div id="equipmentGrid" class="equipment-grid">
-      <div class="loading">Loading laboratory equipment...</div>
     </div>
   </section>
 
-  <!-- INDIVIDUAL EQUIPMENT LOADING -->
-  <section id="detailLoading" class="detail-loading">
-    <div class="loader"></div>
-    <strong>Preparing your equipment guide...</strong>
-    <p style="color:var(--muted);font-size:13px">
-      Connecting to the laboratory database.
-    </p>
+  <div class="stats">
+    <div class="stat"><strong id="toolCount">—</strong><span>Published Equipment</span></div>
+    <div class="stat"><strong id="branchCount">—</strong><span>Engineering Branches</span></div>
+    <div class="stat"><strong id="categoryCount">—</strong><span>Equipment Categories</span></div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Explore by Branch</h2>
+    <p>Choose your engineering department to discover its equipment.</p>
+  </div>
+  <div id="branchGrid" class="branch-grid"></div>
+
+  <div class="section-heading">
+    <h2>Equipment Directory</h2>
+    <p>Find equipment by name, ID or category.</p>
+  </div>
+  <div class="filters">
+    <input id="searchInput" type="search" placeholder="⌕ Search equipment or ID...">
+    <select id="categoryFilter"><option value="">All Categories</option></select>
+  </div>
+  <div id="equipmentGrid" class="equipment-grid">
+    <div class="loading">Loading laboratory equipment...</div>
+  </div>
+</section>
+
+<section id="detailLoading" class="detail-loading hidden">
+  <div class="loader"></div>
+  <strong>Preparing your equipment guide...</strong>
+  <p style="color:var(--muted);font-size:13px">Connecting to the laboratory database.</p>
+</section>
+
+<section id="detailSection" class="hidden">
+  <section class="detail-hero">
+    <div class="detail-image-wrap" id="detailImageWrap">
+      <img id="equipmentImage" alt="Equipment photograph">
+      <div id="noEquipmentImage" class="no-image hidden">Equipment photograph not provided.</div>
+    </div>
+    <div class="detail-copy">
+      <div class="detail-kicker">ENGINEERING LAB BUDDY · EQUIPMENT GUIDE</div>
+      <h1 id="equipmentName">Equipment Name</h1>
+      <p id="equipmentDescription" class="detail-description"></p>
+      <div class="detail-id">EQUIPMENT ID: <strong id="equipmentID"></strong></div>
+    </div>
   </section>
 
-  <!-- INDIVIDUAL EQUIPMENT DETAIL -->
-  <section id="detailSection" class="hidden">
-
-    <section class="detail-hero">
-      <div class="detail-image-wrap" id="detailImageWrap">
-        <img id="equipmentImage" alt="Equipment photograph">
-        <div id="noEquipmentImage" class="no-image hidden">
-          Equipment photograph not provided.
-        </div>
-      </div>
-
-      <div class="detail-copy">
-        <div class="detail-kicker">ENGINEERING LAB BUDDY · EQUIPMENT GUIDE</div>
-        <h1 id="equipmentName">Equipment Name</h1>
-        <p id="equipmentDescription" class="detail-description"></p>
-        <div class="detail-id">
-          EQUIPMENT ID: <strong id="equipmentID"></strong>
-        </div>
-      </div>
-    </section>
-
-    <div class="meta-strip">
-      <div class="meta-item">
-        <div class="meta-icon">⌘</div>
-        <div>
-          <div class="meta-label">Engineering Branch</div>
-          <div id="branchName" class="meta-value"></div>
-        </div>
-      </div>
-
-      <div class="meta-item">
-        <div class="meta-icon">⌂</div>
-        <div>
-          <div class="meta-label">Laboratory</div>
-          <div id="laboratory" class="meta-value"></div>
-        </div>
-      </div>
-
-      <div class="meta-item">
-        <div class="meta-icon">▦</div>
-        <div>
-          <div class="meta-label">Category</div>
-          <div id="categoryName" class="meta-value"></div>
-        </div>
-      </div>
+  <div class="meta-strip">
+    <div class="meta-item">
+      <div class="meta-icon">⌘</div>
+      <div><div class="meta-label">Engineering Branch</div><div id="branchName" class="meta-value"></div></div>
     </div>
-
-    <div class="content-grid">
-
-      <article class="info-card about-card">
-        <div>
-          <h2><span class="info-icon">✦</span> About This Equipment</h2>
-          <p id="aboutText"></p>
-        </div>
-        <div class="diagram" id="diagramBox">
-          <span>Equipment diagram not provided.</span>
-        </div>
-      </article>
-
-      <article class="info-card">
-        <h2><span class="info-icon">⚙</span> Working Principle</h2>
-        <p id="principleText"></p>
-      </article>
-
-      <article class="info-card">
-        <h2><span class="info-icon">▤</span> Main Components</h2>
-        <ul id="componentsList" class="info-list"></ul>
-      </article>
-
-      <article class="info-card procedure-card">
-        <h2><span class="info-icon">➜</span> Working Procedure</h2>
-        <ul id="procedureList" class="info-list"></ul>
-      </article>
-
-      <article class="info-card applications-card">
-        <h2><span class="info-icon">✓</span> Applications</h2>
-        <ul id="applicationsList" class="info-list"></ul>
-      </article>
-
-      <article class="info-card safety-card">
-        <h2><span class="info-icon">⚠</span> Safety Precautions</h2>
-        <ul id="safetyList" class="info-list"></ul>
-      </article>
-
+    <div class="meta-item">
+      <div class="meta-icon">⌂</div>
+      <div><div class="meta-label">Laboratory</div><div id="laboratory" class="meta-value"></div></div>
     </div>
-
-    <div class="actions">
-      <a id="videoButton" class="action-btn primary"
-        target="_blank" rel="noopener">▶ Watch Video</a>
-      <a id="pdfButton" class="action-btn"
-        target="_blank" rel="noopener">↓ Download PDF</a>
+    <div class="meta-item">
+      <div class="meta-icon">▦</div>
+      <div><div class="meta-label">Category</div><div id="categoryName" class="meta-value"></div></div>
     </div>
+  </div>
 
-  </section>
+  <div class="content-grid">
+    <article class="info-card about-card">
+      <div>
+        <h2><span class="info-icon">✦</span> About This Equipment</h2>
+        <p id="aboutText"></p>
+      </div>
+      <div class="diagram" id="diagramBox"><span>Equipment diagram not provided.</span></div>
+    </article>
 
-  <div id="pageError" class="error hidden"></div>
+    <article class="info-card">
+      <h2><span class="info-icon">⚙</span> Working Principle</h2>
+      <p id="principleText"></p>
+    </article>
 
+    <article class="info-card">
+      <h2><span class="info-icon">▤</span> Main Components</h2>
+      <ul id="componentsList" class="info-list"></ul>
+    </article>
+
+    <article class="info-card procedure-card">
+      <h2><span class="info-icon">➜</span> Working Procedure</h2>
+      <ul id="procedureList" class="info-list"></ul>
+    </article>
+
+    <article class="info-card applications-card">
+      <h2><span class="info-icon">✓</span> Applications</h2>
+      <ul id="applicationsList" class="info-list"></ul>
+    </article>
+
+    <article class="info-card safety-card">
+      <h2><span class="info-icon">⚠</span> Safety Precautions</h2>
+      <ul id="safetyList" class="info-list"></ul>
+    </article>
+  </div>
+
+  <div class="actions">
+    <a id="videoButton" class="action-btn primary" target="_blank" rel="noopener">▶ Watch Video</a>
+    <a id="pdfButton" class="action-btn" target="_blank" rel="noopener">↓ Download PDF</a>
+  </div>
+</section>
+
+<div id="pageError" class="error hidden"></div>
 </main>
 
 <footer>
@@ -1061,208 +490,166 @@ html.qr-mode #detailLoading.loading-visible {
 </footer>
 
 <script>
-/* ================================================
-   GOOGLE APPS SCRIPT CONNECTION
-================================================ */
+/* DATABASE CONNECTION */
+const API_URL="https://script.google.com/macros/s/AKfycbxNQIWwGPgPdC_2S3DaT5xKuqZw5l2fmX4FyWao7pSB9ffGdDIUVK46HtMRQ0j1tfBWug/exec";
 
-const API_URL =
-"https://script.google.com/macros/s/AKfycbxNQIWwGPgPdC_2S3DaT5xKuqZw5l2fmX4FyWao7pSB9ffGdDIUVK46HtMRQ0j1tfBWug/exec";
+let allTools=[];
+let allBranches=[];
+let allCategories=[];
+let selectedBranch="";
 
-let allTools = [];
-let allBranches = [];
-let allCategories = [];
-let selectedBranch = "";
+const requestedId=(new URLSearchParams(location.search).get("id")||"").trim();
+const isQRMode=new URLSearchParams(location.search).has("id");
 
-const params = new URLSearchParams(window.location.search);
-const requestedId = (params.get("id") || "").trim();
-const isQRMode = Boolean(requestedId);
+/* JSONP REQUEST */
+function loadPublicData(){
+  return new Promise((resolve,reject)=>{
+    const callbackName="elbCallback_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+    const script=document.createElement("script");
+    let finished=false;
 
-/* JSONP DATABASE REQUEST */
-
-function loadPublicData() {
-  return new Promise((resolve,reject) => {
-    const callbackName = "elbCallback_" + Date.now() +
-      "_" + Math.floor(Math.random() * 100000);
-
-    const script = document.createElement("script");
-    let finished = false;
-
-    const timeout = setTimeout(() => {
+    const timeout=setTimeout(()=>{
       finish();
-      reject(new Error("Database connection timed out. Please try again."));
-    },20000);
+      reject(new Error("Database connection timed out. Please refresh and try again."));
+    },25000);
 
-    function finish() {
-      if (finished) return;
-      finished = true;
+    function finish(){
+      if(finished)return;
+      finished=true;
       clearTimeout(timeout);
       delete window[callbackName];
-      if (script.parentNode) script.parentNode.removeChild(script);
+      if(script.parentNode)script.parentNode.removeChild(script);
     }
 
-    window[callbackName] = function(data) {
+    window[callbackName]=function(data){
       finish();
       resolve(data);
     };
 
-    script.src = API_URL +
-      "?action=publicData&callback=" +
-      encodeURIComponent(callbackName) +
-      "&_=" + Date.now();
-
-    script.onerror = function() {
+    script.src=API_URL+"?action=publicData&callback="+encodeURIComponent(callbackName)+"&_="+Date.now();
+    script.onerror=function(){
       finish();
       reject(new Error("Unable to connect to the laboratory database."));
     };
-
     document.body.appendChild(script);
   });
 }
 
 /* HELPERS */
-
-function value(obj,key) {
-  return obj && obj[key] != null
-    ? String(obj[key]).trim()
-    : "";
+function value(obj,key){
+  return obj&&obj[key]!=null?String(obj[key]).trim():"";
 }
 
-function safeUrl(url) {
-  try {
-    const parsed = new URL(String(url || "").trim());
-    return ["http:","https:"].includes(parsed.protocol)
-      ? parsed.href
-      : "";
-  } catch(e) {
-    return "";
-  }
+function safeUrl(url){
+  try{
+    const parsed=new URL(String(url||"").trim());
+    return ["http:","https:"].includes(parsed.protocol)?parsed.href:"";
+  }catch(e){return "";}
 }
 
-function isPublished(tool) {
-  const status = (
-    value(tool,"PublicationStatus") ||
-    value(tool,"Status")
-  ).toLowerCase();
-
-  return !status || status === "published" || status === "active";
+function isPublished(tool){
+  const status=(value(tool,"PublicationStatus")||value(tool,"Status")).toLowerCase();
+  return !status||status==="published"||status==="active";
 }
 
-function splitItems(text) {
-  return String(text || "")
-    .split(/\r?\n|;/)
-    .map(item => item.trim())
-    .filter(Boolean);
+function splitItems(text){
+  return String(text||"").split(/\r?\n|;/).map(x=>x.trim()).filter(Boolean);
 }
 
-/* LIST RENDERING */
-
-function makeList(elementId,text,numbered=false) {
-  const element = document.getElementById(elementId);
+/* LISTS */
+function makeList(elementId,text,numbered=false){
+  const element=document.getElementById(elementId);
   element.replaceChildren();
+  const items=splitItems(text);
 
-  const items = splitItems(text);
-
-  if (!items.length) {
-    const li = document.createElement("li");
-    li.textContent = "Information not provided.";
+  if(!items.length){
+    const li=document.createElement("li");
+    li.textContent="Information not provided.";
     element.appendChild(li);
     return;
   }
 
-  items.forEach((item,index) => {
-    const li = document.createElement("li");
-
-    const marker = document.createElement("span");
-    marker.className = numbered ? "step" : "tick";
-    marker.textContent = numbered ? index + 1 : "✓";
-
-    const content = document.createElement("span");
-    content.textContent = item;
-
+  items.forEach((item,index)=>{
+    const li=document.createElement("li");
+    const marker=document.createElement("span");
+    marker.className=numbered?"step":"tick";
+    marker.textContent=numbered?index+1:"✓";
+    const content=document.createElement("span");
+    content.textContent=item;
     li.append(marker,content);
     element.appendChild(li);
   });
 }
 
-/* IMAGE HANDLING */
-
-function setEquipmentImage(url) {
-  const img = document.getElementById("equipmentImage");
-  const placeholder = document.getElementById("noEquipmentImage");
-  const safe = safeUrl(url);
+/* EQUIPMENT IMAGE */
+function setEquipmentImage(url){
+  const img=document.getElementById("equipmentImage");
+  const placeholder=document.getElementById("noEquipmentImage");
+  const safe=safeUrl(url);
 
   img.classList.add("off");
   placeholder.classList.remove("hidden");
   img.removeAttribute("src");
 
-  if (!safe) return;
+  if(!safe)return;
 
-  img.onload = function() {
+  img.onload=function(){
     img.classList.remove("off");
     placeholder.classList.add("hidden");
   };
-
-  img.onerror = function() {
+  img.onerror=function(){
     img.classList.add("off");
     placeholder.classList.remove("hidden");
   };
-
-  img.src = safe;
+  img.src=safe;
 }
 
 /* RESOURCE BUTTONS */
-
-function setResourceButton(id,url) {
-  const button = document.getElementById(id);
-  const safe = safeUrl(url);
-
-  button.href = safe || "#";
+function setResourceButton(id,url){
+  const button=document.getElementById(id);
+  const safe=safeUrl(url);
+  button.href=safe||"#";
   button.classList.toggle("disabled",!safe);
   button.setAttribute("aria-disabled",String(!safe));
-  button.tabIndex = safe ? 0 : -1;
+  button.tabIndex=safe?0:-1;
 }
 
-/* OPEN EQUIPMENT DETAIL */
+/* SHOW DIRECTORY */
+function showDirectory(){
+  document.getElementById("directorySection").classList.remove("hidden");
+  document.getElementById("detailSection").classList.add("hidden");
+  document.getElementById("detailLoading").classList.add("hidden");
+  document.getElementById("pageError").classList.add("hidden");
+  document.getElementById("headerTag").textContent="STUDENT PORTAL";
+  window.scrollTo({top:0,behavior:"auto"});
+}
 
-function openEquipmentDetail(tool) {
-  const equipmentId = value(tool,"EquipmentID");
+/* OPEN DETAIL */
+function openEquipmentDetail(tool,updateHistory=true){
+  const equipmentId=value(tool,"EquipmentID");
 
-  // Keep the individual equipment URL shareable and refresh-safe.
-  if (equipmentId) {
-    const url = new URL(window.location.href);
+  if(updateHistory&&equipmentId){
+    const url=new URL(location.href);
     url.searchParams.set("id",equipmentId);
-    window.history.replaceState({equipmentId},"",url.toString());
+    history.pushState({equipmentId},"",url.toString());
   }
 
+  document.documentElement.classList.add("qr-mode");
+
   document.getElementById("directorySection").classList.add("hidden");
-  document.getElementById("detailLoading").classList.remove("loading-visible");
+  document.getElementById("detailLoading").classList.add("hidden");
   document.getElementById("detailSection").classList.remove("hidden");
   document.getElementById("pageError").classList.add("hidden");
-  document.getElementById("headerTag").textContent = "EQUIPMENT GUIDE";
+  document.getElementById("headerTag").textContent="EQUIPMENT GUIDE";
 
-  document.getElementById("equipmentName").textContent =
-    value(tool,"EquipmentName") || "Equipment";
-
-  document.getElementById("equipmentDescription").textContent =
-    value(tool,"ShortDescription") || "Equipment information";
-
-  document.getElementById("equipmentID").textContent =
-    equipmentId;
-
-  document.getElementById("branchName").textContent =
-    value(tool,"BranchName") || "Not specified";
-
-  document.getElementById("laboratory").textContent =
-    value(tool,"Laboratory") || "Not specified";
-
-  document.getElementById("categoryName").textContent =
-    value(tool,"CategoryName") || "Not specified";
-
-  document.getElementById("aboutText").textContent =
-    value(tool,"ShortDescription") || "Information not provided.";
-
-  document.getElementById("principleText").textContent =
-    value(tool,"WorkingPrinciple") || "Information not provided.";
+  document.getElementById("equipmentName").textContent=value(tool,"EquipmentName")||"Equipment";
+  document.getElementById("equipmentDescription").textContent=value(tool,"ShortDescription")||"Equipment information";
+  document.getElementById("equipmentID").textContent=equipmentId;
+  document.getElementById("branchName").textContent=value(tool,"BranchName")||"Not specified";
+  document.getElementById("laboratory").textContent=value(tool,"Laboratory")||"Not specified";
+  document.getElementById("categoryName").textContent=value(tool,"CategoryName")||"Not specified";
+  document.getElementById("aboutText").textContent=value(tool,"ShortDescription")||"Information not provided.";
+  document.getElementById("principleText").textContent=value(tool,"WorkingPrinciple")||"Information not provided.";
 
   makeList("componentsList",value(tool,"Components"));
   makeList("procedureList",value(tool,"WorkingProcedure"),true);
@@ -1271,26 +658,24 @@ function openEquipmentDetail(tool) {
 
   setEquipmentImage(value(tool,"ImageURL"));
 
-  const diagram = document.getElementById("diagramBox");
-  const diagramUrl = safeUrl(value(tool,"DiagramURL"));
+  const diagram=document.getElementById("diagramBox");
+  const diagramUrl=safeUrl(value(tool,"DiagramURL"));
   diagram.replaceChildren();
 
-  if (diagramUrl) {
-    const img = document.createElement("img");
-    img.src = diagramUrl;
-    img.alt = "Equipment diagram";
-
-    img.onerror = function() {
+  if(diagramUrl){
+    const img=document.createElement("img");
+    img.src=diagramUrl;
+    img.alt="Equipment diagram";
+    img.onerror=function(){
       diagram.replaceChildren();
-      const message = document.createElement("span");
-      message.textContent = "Equipment diagram not provided.";
+      const message=document.createElement("span");
+      message.textContent="Equipment diagram not provided.";
       diagram.appendChild(message);
     };
-
     diagram.appendChild(img);
-  } else {
-    const message = document.createElement("span");
-    message.textContent = "Equipment diagram not provided.";
+  }else{
+    const message=document.createElement("span");
+    message.textContent="Equipment diagram not provided.";
     diagram.appendChild(message);
   }
 
@@ -1301,154 +686,136 @@ function openEquipmentDetail(tool) {
 }
 
 /* BRANCHES */
-
-function renderBranches() {
-  const container = document.getElementById("branchGrid");
+function renderBranches(){
+  const container=document.getElementById("branchGrid");
   container.replaceChildren();
 
-  const names = [...new Set(
-    allBranches.map(b => value(b,"BranchName")).filter(Boolean)
-  )];
+  const names=[...new Set(allBranches.map(b=>value(b,"BranchName")).filter(Boolean))];
 
-  names.forEach(name => {
-    const button = document.createElement("button");
-    button.className =
-      "branch" + (selectedBranch === name ? " active" : "");
-    button.textContent = name;
-    button.type = "button";
-
-    button.onclick = function() {
-      selectedBranch = selectedBranch === name ? "" : name;
+  names.forEach(name=>{
+    const button=document.createElement("button");
+    button.className="branch"+(selectedBranch===name?" active":"");
+    button.textContent=name;
+    button.type="button";
+    button.onclick=function(){
+      selectedBranch=selectedBranch===name?"":name;
       renderBranches();
       renderEquipment();
     };
-
     container.appendChild(button);
   });
 
-  document.getElementById("branchCount").textContent = names.length;
+  document.getElementById("branchCount").textContent=names.length;
 }
 
 /* CATEGORIES */
-
-function renderCategories() {
-  const select = document.getElementById("categoryFilter");
+function renderCategories(){
+  const select=document.getElementById("categoryFilter");
   select.replaceChildren();
 
-  const defaultOption = document.createElement("option");
-  defaultOption.value = "";
-  defaultOption.textContent = "All Categories";
+  const defaultOption=document.createElement("option");
+  defaultOption.value="";
+  defaultOption.textContent="All Categories";
   select.appendChild(defaultOption);
 
-  const names = [...new Set(
-    allCategories.map(c => value(c,"CategoryName")).filter(Boolean)
-  )];
+  const names=[...new Set(allCategories.map(c=>value(c,"CategoryName")).filter(Boolean))];
 
-  names.forEach(name => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
+  names.forEach(name=>{
+    const option=document.createElement("option");
+    option.value=name;
+    option.textContent=name;
     select.appendChild(option);
   });
 
-  document.getElementById("categoryCount").textContent = names.length;
+  document.getElementById("categoryCount").textContent=names.length;
 }
 
 /* EQUIPMENT DIRECTORY */
-
-function renderEquipment() {
-  const container = document.getElementById("equipmentGrid");
+function renderEquipment(){
+  const container=document.getElementById("equipmentGrid");
   container.replaceChildren();
 
-  const query = document.getElementById("searchInput").value
-    .trim().toLowerCase();
+  const query=document.getElementById("searchInput").value.trim().toLowerCase();
+  const category=document.getElementById("categoryFilter").value;
 
-  const category = document.getElementById("categoryFilter").value;
+  const filtered=allTools.filter(tool=>{
+    const name=value(tool,"EquipmentName").toLowerCase();
+    const id=value(tool,"EquipmentID").toLowerCase();
+    const branch=value(tool,"BranchName");
+    const cat=value(tool,"CategoryName");
 
-  const filtered = allTools.filter(tool => {
-    const name = value(tool,"EquipmentName").toLowerCase();
-    const id = value(tool,"EquipmentID").toLowerCase();
-    const branch = value(tool,"BranchName");
-    const cat = value(tool,"CategoryName");
-
-    return (!selectedBranch || branch === selectedBranch) &&
-      (!category || cat === category) &&
-      (!query || name.includes(query) || id.includes(query));
+    return (!selectedBranch||branch===selectedBranch)&&
+      (!category||cat===category)&&
+      (!query||name.includes(query)||id.includes(query));
   });
 
-  if (!filtered.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "No matching equipment found.";
+  if(!filtered.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="No matching equipment found.";
     container.appendChild(empty);
     return;
   }
 
-  filtered.forEach(tool => {
-    const card = document.createElement("article");
-    card.className = "equipment-card";
-    card.tabIndex = 0;
+  filtered.forEach(tool=>{
+    const card=document.createElement("article");
+    card.className="equipment-card";
+    card.tabIndex=0;
     card.setAttribute("role","button");
-    card.setAttribute(
-      "aria-label",
-      "Open " + value(tool,"EquipmentName")
-    );
+    card.setAttribute("aria-label","Open "+value(tool,"EquipmentName"));
 
-    card.onclick = () => openEquipmentDetail(tool);
-    card.onkeydown = event => {
-      if (event.key === "Enter" || event.key === " ") {
+    card.onclick=()=>openEquipmentDetail(tool,true);
+    card.onkeydown=event=>{
+      if(event.key==="Enter"||event.key===" "){
         event.preventDefault();
-        openEquipmentDetail(tool);
+        openEquipmentDetail(tool,true);
       }
     };
 
-    const imageUrl = safeUrl(value(tool,"ImageURL"));
+    const imageUrl=safeUrl(value(tool,"ImageURL"));
 
-    if (imageUrl) {
-      const img = document.createElement("img");
-      img.alt = value(tool,"EquipmentName");
-      img.loading = "lazy";
-      img.src = imageUrl;
-
-      img.onerror = function() {
-        const placeholder = document.createElement("div");
-        placeholder.className = "image-placeholder";
-        placeholder.textContent = "⚙";
+    if(imageUrl){
+      const img=document.createElement("img");
+      img.alt=value(tool,"EquipmentName");
+      img.loading="lazy";
+      img.src=imageUrl;
+      img.onerror=function(){
+        const placeholder=document.createElement("div");
+        placeholder.className="image-placeholder";
+        placeholder.textContent="⚙";
         img.replaceWith(placeholder);
       };
-
       card.appendChild(img);
-    } else {
-      const placeholder = document.createElement("div");
-      placeholder.className = "image-placeholder";
-      placeholder.textContent = "⚙";
+    }else{
+      const placeholder=document.createElement("div");
+      placeholder.className="image-placeholder";
+      placeholder.textContent="⚙";
       card.appendChild(placeholder);
     }
 
-    const body = document.createElement("div");
-    body.className = "equipment-card-body";
+    const body=document.createElement("div");
+    body.className="equipment-card-body";
 
-    const branch = document.createElement("div");
-    branch.className = "card-branch";
-    branch.textContent = value(tool,"BranchName") || "Engineering";
+    const branch=document.createElement("div");
+    branch.className="card-branch";
+    branch.textContent=value(tool,"BranchName")||"Engineering";
 
-    const title = document.createElement("h3");
-    title.textContent = value(tool,"EquipmentName") || "Equipment";
+    const title=document.createElement("h3");
+    title.textContent=value(tool,"EquipmentName")||"Equipment";
 
-    const description = document.createElement("p");
-    description.textContent =
-      value(tool,"ShortDescription") || "Explore this equipment guide.";
+    const description=document.createElement("p");
+    description.textContent=value(tool,"ShortDescription")||"Explore this equipment guide.";
 
-    const bottom = document.createElement("div");
-    bottom.className = "card-bottom";
+    const bottom=document.createElement("div");
+    bottom.className="card-bottom";
 
-    const code = document.createElement("span");
-    code.className = "card-code";
-    code.textContent = value(tool,"EquipmentID");
+    const code=document.createElement("span");
+    code.className="card-code";
+    code.textContent=value(tool,"EquipmentID");
 
-    const open = document.createElement("span");
-    open.className = "card-open";
-    open.textContent = "View guide →";
+    const open=document.createElement("span");
+    open.className="card-open";
+    open.textContent="View guide →";
 
     bottom.append(code,open);
     body.append(branch,title,description,bottom);
@@ -1458,102 +825,99 @@ function renderEquipment() {
 }
 
 /* ERROR DISPLAY */
-
-function showPageError(message) {
-  document.getElementById("detailLoading").classList.remove("loading-visible");
+function showPageError(message){
+  document.getElementById("detailLoading").classList.add("hidden");
   document.getElementById("detailSection").classList.add("hidden");
   document.getElementById("directorySection").classList.add("hidden");
 
-  const error = document.getElementById("pageError");
-  error.textContent = message;
+  const error=document.getElementById("pageError");
+  error.textContent=message;
   error.classList.remove("hidden");
 }
 
-/* INITIALIZATION */
+/* FIND EQUIPMENT BY ID */
+function findEquipment(id){
+  return allTools.find(tool=>
+    value(tool,"EquipmentID").toLowerCase()===String(id).trim().toLowerCase()
+  );
+}
 
-async function initializeWebsite() {
-  if (isQRMode) {
+/* INITIALIZE */
+async function initializeWebsite(){
+  if(isQRMode){
     document.getElementById("directorySection").classList.add("hidden");
+    document.getElementById("detailLoading").classList.remove("hidden");
     document.getElementById("detailLoading").classList.add("loading-visible");
-    document.getElementById("headerTag").textContent = "EQUIPMENT GUIDE";
-  } else {
+    document.getElementById("headerTag").textContent="EQUIPMENT GUIDE";
+  }else{
     document.getElementById("detailLoading").classList.add("hidden");
   }
 
-  try {
-    const data = await loadPublicData();
+  try{
+    const data=await loadPublicData();
 
-    if (!data || data.success === false) {
-      throw new Error(
-        data && data.message
-          ? data.message
-          : "Invalid database response."
-      );
+    if(!data||data.success===false){
+      throw new Error(data&&data.message?data.message:"Invalid database response.");
     }
 
-    allTools = (Array.isArray(data.tools) ? data.tools : [])
-      .filter(isPublished);
+    allTools=(Array.isArray(data.tools)?data.tools:[]).filter(isPublished);
+    allBranches=Array.isArray(data.branches)?data.branches:[];
+    allCategories=Array.isArray(data.categories)?data.categories:[];
 
-    allBranches = Array.isArray(data.branches) ? data.branches : [];
-    allCategories = Array.isArray(data.categories) ? data.categories : [];
-
-    if (isQRMode) {
-      const tool = allTools.find(t =>
-        value(t,"EquipmentID").toLowerCase() === requestedId.toLowerCase()
-      );
-
-      if (!tool) {
-        showPageError(
-          "Equipment not found or not published. Please check the QR code or contact your laboratory administrator."
-        );
+    if(isQRMode){
+      const tool=findEquipment(requestedId);
+      if(!tool){
+        showPageError("Equipment not found or not published. Please check the QR code or contact your laboratory administrator.");
         return;
       }
-
-      openEquipmentDetail(tool);
+      openEquipmentDetail(tool,false);
       return;
     }
 
-    document.getElementById("toolCount").textContent = allTools.length;
-
+    document.getElementById("toolCount").textContent=allTools.length;
     renderBranches();
     renderCategories();
     renderEquipment();
 
-  } catch(error) {
+  }catch(error){
     console.error("Engineering Lab Buddy:",error);
 
-    if (isQRMode) {
-      showPageError(
-        "Unable to load this equipment guide. " +
-        error.message +
-        " Please check your internet connection and refresh."
-      );
-    } else {
-      const container = document.getElementById("equipmentGrid");
+    if(isQRMode){
+      showPageError("Unable to load this equipment guide. "+error.message+" Please check your internet connection and refresh.");
+    }else{
+      const container=document.getElementById("equipmentGrid");
       container.replaceChildren();
-
-      const errorBox = document.createElement("div");
-      errorBox.className = "error";
-      errorBox.textContent =
-        "Unable to load equipment. " + error.message;
-
+      const errorBox=document.createElement("div");
+      errorBox.className="error";
+      errorBox.textContent="Unable to load equipment. "+error.message;
       container.appendChild(errorBox);
     }
   }
 }
 
-/* SEARCH EVENTS */
+/* SEARCH */
+document.getElementById("searchInput").addEventListener("input",renderEquipment);
+document.getElementById("categoryFilter").addEventListener("change",renderEquipment);
 
-document.getElementById("searchInput")
-  .addEventListener("input",renderEquipment);
+/* BROWSER BACK / FORWARD */
+window.addEventListener("popstate",function(){
+  const id=(new URLSearchParams(location.search).get("id")||"").trim();
 
-document.getElementById("categoryFilter")
-  .addEventListener("change",renderEquipment);
+  if(id){
+    const tool=findEquipment(id);
+    if(tool){
+      openEquipmentDetail(tool,false);
+    }else{
+      showPageError("Equipment not found or not published.");
+    }
+  }else{
+    document.documentElement.classList.remove("qr-mode");
+    showDirectory();
+  }
+});
 
 /* START */
-
 initializeWebsite();
 </script>
-
 </body>
 </html>
