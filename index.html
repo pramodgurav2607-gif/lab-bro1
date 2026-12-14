@@ -42,16 +42,12 @@ button{cursor:pointer}
 
 /* HEADER */
 .site-header{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
   padding:12px clamp(16px,4vw,55px);
   background:rgba(8,14,25,.97);
   border-bottom:1px solid var(--line);
-  position:relative;
-  z-index:5;
+  position:relative;z-index:5;
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand-mark{
@@ -59,7 +55,6 @@ button{cursor:pointer}
   border-radius:13px;display:grid;place-items:center;
   color:#15100a;font-size:22px;font-weight:950;
   background:linear-gradient(145deg,#ffc078,var(--orange));
-  box-shadow:0 5px 22px rgba(255,146,46,.17);
 }
 .brand-title{font-size:clamp(15px,2vw,21px);font-weight:850;letter-spacing:-.5px;line-height:1.2}
 .brand-title span{color:var(--orange)}
@@ -74,7 +69,7 @@ button{cursor:pointer}
 /* PAGE */
 main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
 
-/* HOMEPAGE HERO */
+/* HOMEPAGE */
 .home-hero{
   position:relative;overflow:hidden;margin:25px 0 28px;
   padding:clamp(28px,6vw,70px);min-height:280px;
@@ -108,7 +103,7 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0 38px}
 .stat{
   padding:19px 21px;border:1px solid var(--line);border-radius:18px;
-  background:linear-gradient(135deg,#142239,#0d1728);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#142239,#0d1728);
 }
 .stat strong{display:block;font-size:clamp(25px,3vw,34px);color:var(--orange);line-height:1.2}
 .stat span{display:block;margin-top:6px;color:var(--muted);font-size:12px}
@@ -135,7 +130,7 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
   width:100%;min-width:0;padding:15px 16px;border-radius:14px;
   color:white;background:#111e31;border:1px solid var(--line);outline:none;
 }
-.filters input:focus,.filters select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,146,46,.09)}
+.filters input:focus,.filters select:focus{border-color:var(--orange)}
 .filters input::placeholder{color:#8998ad}
 .filters select option{background:#111e31;color:white}
 
@@ -148,19 +143,17 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
 }
 .equipment-card:hover{transform:translateY(-4px);border-color:rgba(255,146,46,.65);box-shadow:0 12px 32px rgba(0,0,0,.2)}
 .equipment-card img{width:100%;height:190px;object-fit:cover;display:block;background:#1b2a40}
+.equipment-card img.placeholder-image{object-fit:cover}
 .image-placeholder{height:190px;display:grid;place-items:center;color:#8191a8;font-size:35px;background:linear-gradient(145deg,#1a2a40,#111c2e)}
 .equipment-card-body{padding:17px}
 .card-branch{color:var(--orange2);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:850;margin-bottom:8px}
 .equipment-card h3{font-size:17px;line-height:1.35;margin:0 0 9px}
-.equipment-card p{
-  color:var(--muted);font-size:13px;margin:0 0 14px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
+.equipment-card p{color:var(--muted);font-size:13px;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .card-code{color:var(--orange2);font-size:11px;font-weight:850}
 .card-open{color:#dce5f1;font-size:12px;font-weight:750}
 
-/* LOADING AND ERRORS */
+/* LOADING */
 .loading,.empty,.error{
   padding:30px 20px;text-align:center;color:var(--muted);
   border:1px solid var(--line);border-radius:18px;background:#101a2b;
@@ -181,27 +174,14 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
   margin:22px 0 17px;border:1px solid var(--line);
   border-radius:25px;overflow:hidden;background:linear-gradient(145deg,#15243a,#0b1423);
 }
-
-/* IMPORTANT: IMAGE IS SEPARATE AND NEVER CROPPED */
 .detail-image-wrap{
-  width:100%;
-  min-height:260px;
-  height:clamp(280px,48vw,560px);
-  padding:16px;
-  background:linear-gradient(145deg,#1b2b42,#0c1728);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
+  width:100%;min-height:260px;height:clamp(280px,48vw,560px);
+  padding:16px;background:linear-gradient(145deg,#1b2b42,#0c1728);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.detail-image-wrap img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-}
+.detail-image-wrap img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .detail-image-wrap img.off{display:none}
 .no-image{color:#8394aa;text-align:center;padding:20px;font-size:14px}
-
 .detail-copy{
   padding:clamp(21px,4vw,39px);
   background:radial-gradient(circle at 100% 0%,rgba(255,146,46,.08),transparent 35%),#111d30;
@@ -217,7 +197,7 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
 }
 .detail-id strong{color:var(--orange2)}
 
-/* DETAIL METADATA */
+/* METADATA */
 .meta-strip{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
   margin-bottom:17px;padding:13px 9px;border:1px solid var(--line);
@@ -232,7 +212,7 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
 .meta-label{color:var(--muted);font-size:11px}
 .meta-value{font-size:14px;font-weight:800;overflow-wrap:anywhere;line-height:1.3}
 
-/* INFORMATION CARDS */
+/* INFORMATION */
 .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .info-card{
   min-width:0;position:relative;overflow:hidden;padding:21px 22px;
@@ -249,28 +229,19 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
   grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,.85fr);
   gap:20px;align-items:center;border-left:4px solid var(--orange);
 }
-.diagram{
-  min-height:145px;overflow:hidden;border:1px solid var(--line);
-  border-radius:15px;background:#0b1525;display:grid;place-items:center;
-}
+.diagram{min-height:145px;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#0b1525;display:grid;place-items:center}
 .diagram img{width:100%;height:180px;object-fit:contain}
 .diagram span{color:#8192a9;font-size:12px;text-align:center;padding:15px}
 .procedure-card{grid-column:1/-1;border-left:4px solid rgba(255,146,46,.8)}
-.procedure-card:after{
-  content:"⚙";position:absolute;right:5%;bottom:-75px;
-  font-size:180px;color:rgba(255,255,255,.025);pointer-events:none;
-}
+.procedure-card:after{content:"⚙";position:absolute;right:5%;bottom:-75px;font-size:180px;color:rgba(255,255,255,.025);pointer-events:none}
 .info-list{list-style:none;padding:0;margin:0;position:relative;z-index:1}
 .info-list li{display:flex;align-items:flex-start;gap:11px;margin:9px 0;color:#dce5f0;font-size:14px;white-space:pre-line}
 .tick{color:var(--green);font-weight:900;flex:0 0 17px}
-.step{
-  width:21px;height:21px;flex:0 0 21px;display:grid;place-items:center;
-  border-radius:50%;background:var(--orange);color:#15100a;font-size:11px;font-weight:900;
-}
+.step{width:21px;height:21px;flex:0 0 21px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:#15100a;font-size:11px;font-weight:900}
 .applications-card .info-icon{color:var(--green);background:rgba(119,220,136,.1)}
 .safety-card .info-icon{color:var(--red);background:rgba(255,113,128,.1)}
 
-/* RESOURCE BUTTONS */
+/* RESOURCES */
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:11px;margin:21px 0 30px}
 .action-btn{
   min-width:155px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -282,16 +253,11 @@ main{max-width:1450px;margin:auto;padding:0 clamp(14px,3vw,35px) 40px}
 .action-btn.disabled{opacity:.4;pointer-events:none}
 
 /* FOOTER */
-footer{
-  margin-top:30px;padding:25px 15px;text-align:center;
-  border-top:1px solid var(--line);color:#8291a7;font-size:11px;letter-spacing:1px;
-}
+footer{margin-top:30px;padding:25px 15px;text-align:center;border-top:1px solid var(--line);color:#8291a7;font-size:11px;letter-spacing:1px}
 footer strong{color:var(--orange2)}
 
-/* QR PAGE VISIBILITY FIX */
+/* QR VISIBILITY */
 html.qr-mode #directorySection{display:none!important}
-html.qr-mode #detailLoading{display:none!important}
-
 html.qr-mode #detailSection:not(.hidden){display:block!important}
 html.qr-mode #detailSection.hidden{display:none!important}
 html.qr-mode #pageError:not(.hidden){display:block!important}
@@ -323,14 +289,8 @@ html.qr-mode #pageError:not(.hidden){display:block!important}
   .equipment-card h3{font-size:14px}
   .equipment-card p{font-size:11px}
   .card-open{font-size:10px}
-
-  /* Mobile detail image: full object visible */
   .detail-hero{margin-top:14px;border-radius:19px}
-  .detail-image-wrap{
-    height:300px;
-    min-height:240px;
-    padding:12px;
-  }
+  .detail-image-wrap{height:300px;min-height:240px;padding:12px}
   .detail-image-wrap img{object-fit:contain}
   .detail-copy{padding:23px 19px}
   .detail-copy h1{font-size:30px}
@@ -426,53 +386,21 @@ html.qr-mode #pageError:not(.hidden){display:block!important}
   </section>
 
   <div class="meta-strip">
-    <div class="meta-item">
-      <div class="meta-icon">⌘</div>
-      <div><div class="meta-label">Engineering Branch</div><div id="branchName" class="meta-value"></div></div>
-    </div>
-    <div class="meta-item">
-      <div class="meta-icon">⌂</div>
-      <div><div class="meta-label">Laboratory</div><div id="laboratory" class="meta-value"></div></div>
-    </div>
-    <div class="meta-item">
-      <div class="meta-icon">▦</div>
-      <div><div class="meta-label">Category</div><div id="categoryName" class="meta-value"></div></div>
-    </div>
+    <div class="meta-item"><div class="meta-icon">⌘</div><div><div class="meta-label">Engineering Branch</div><div id="branchName" class="meta-value"></div></div></div>
+    <div class="meta-item"><div class="meta-icon">⌂</div><div><div class="meta-label">Laboratory</div><div id="laboratory" class="meta-value"></div></div></div>
+    <div class="meta-item"><div class="meta-icon">▦</div><div><div class="meta-label">Category</div><div id="categoryName" class="meta-value"></div></div></div>
   </div>
 
   <div class="content-grid">
     <article class="info-card about-card">
-      <div>
-        <h2><span class="info-icon">✦</span> About This Equipment</h2>
-        <p id="aboutText"></p>
-      </div>
+      <div><h2><span class="info-icon">✦</span> About This Equipment</h2><p id="aboutText"></p></div>
       <div class="diagram" id="diagramBox"><span>Equipment diagram not provided.</span></div>
     </article>
-
-    <article class="info-card">
-      <h2><span class="info-icon">⚙</span> Working Principle</h2>
-      <p id="principleText"></p>
-    </article>
-
-    <article class="info-card">
-      <h2><span class="info-icon">▤</span> Main Components</h2>
-      <ul id="componentsList" class="info-list"></ul>
-    </article>
-
-    <article class="info-card procedure-card">
-      <h2><span class="info-icon">➜</span> Working Procedure</h2>
-      <ul id="procedureList" class="info-list"></ul>
-    </article>
-
-    <article class="info-card applications-card">
-      <h2><span class="info-icon">✓</span> Applications</h2>
-      <ul id="applicationsList" class="info-list"></ul>
-    </article>
-
-    <article class="info-card safety-card">
-      <h2><span class="info-icon">⚠</span> Safety Precautions</h2>
-      <ul id="safetyList" class="info-list"></ul>
-    </article>
+    <article class="info-card"><h2><span class="info-icon">⚙</span> Working Principle</h2><p id="principleText"></p></article>
+    <article class="info-card"><h2><span class="info-icon">▤</span> Main Components</h2><ul id="componentsList" class="info-list"></ul></article>
+    <article class="info-card procedure-card"><h2><span class="info-icon">➜</span> Working Procedure</h2><ul id="procedureList" class="info-list"></ul></article>
+    <article class="info-card applications-card"><h2><span class="info-icon">✓</span> Applications</h2><ul id="applicationsList" class="info-list"></ul></article>
+    <article class="info-card safety-card"><h2><span class="info-icon">⚠</span> Safety Precautions</h2><ul id="safetyList" class="info-list"></ul></article>
   </div>
 
   <div class="actions">
@@ -492,6 +420,49 @@ html.qr-mode #pageError:not(.hidden){display:block!important}
 <script>
 /* DATABASE CONNECTION */
 const API_URL="https://script.google.com/macros/s/AKfycbxNQIWwGPgPdC_2S3DaT5xKuqZw5l2fmX4FyWao7pSB9ffGdDIUVK46HtMRQ0j1tfBWug/exec";
+
+/*
+  UNIVERSAL PLACEHOLDER
+  Embedded directly in this HTML.
+  No separate image file or external URL required.
+*/
+const PLACEHOLDER_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#142c4b"/>
+    <stop offset="1" stop-color="#071323"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#ffc078"/>
+    <stop offset="1" stop-color="#ff922e"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="650" fill="url(#bg)"/>
+<g fill="none" stroke="#52749a" opacity=".17">
+  <circle cx="100" cy="100" r="130" stroke-width="22"/>
+  <circle cx="1100" cy="90" r="120" stroke-width="18"/>
+  <path d="M0 500L1200 500M0 530L1200 530M100 0V650M1100 0V650"/>
+  <path d="M50 300H300M900 300H1150M600 0V650" stroke-dasharray="8 12"/>
+</g>
+<g transform="translate(600 95)" text-anchor="middle">
+  <circle r="42" fill="none" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M-15 -42L-7 -62H7L15 -42M42 -15L62 -7V7L42 15M15 42L7 62H-7L-15 42M-42 15L-62 7V-7L-42 -15" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <text y="105" fill="#f5f7fc" font-family="Arial,sans-serif" font-size="44" font-weight="bold">ENGINEERING LAB BUDDY</text>
+  <text y="143" fill="#ffb45e" font-family="Arial,sans-serif" font-size="19" letter-spacing="5">EXPLORE • LEARN • UNDERSTAND</text>
+</g>
+<rect x="145" y="285" width="910" height="235" rx="28" fill="#0a192b" stroke="#ff922e" stroke-width="3"/>
+<g transform="translate(600 355)" fill="none" stroke="#ffb45e" stroke-width="8">
+  <rect x="-35" y="-25" width="70" height="53" rx="9"/>
+  <path d="M-18 -25L-10 -39H10L18 -25"/>
+  <circle r="15"/>
+</g>
+<text x="600" y="440" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="43" font-weight="bold">EQUIPMENT IMAGE</text>
+<text x="600" y="492" text-anchor="middle" fill="#ffb45e" font-family="Arial,sans-serif" font-size="39" font-weight="bold">NOT AVAILABLE</text>
+<path d="M0 585H1200" stroke="#ff922e" stroke-width="3" opacity=".8"/>
+<text x="600" y="625" text-anchor="middle" fill="#b6c6dc" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">UNIVERSAL EQUIPMENT PLACEHOLDER</text>
+</svg>
+`);
 
 let allTools=[];
 let allBranches=[];
@@ -539,19 +510,16 @@ function loadPublicData(){
 function value(obj,key){
   return obj&&obj[key]!=null?String(obj[key]).trim():"";
 }
-
 function safeUrl(url){
   try{
     const parsed=new URL(String(url||"").trim());
     return ["http:","https:"].includes(parsed.protocol)?parsed.href:"";
   }catch(e){return "";}
 }
-
 function isPublished(tool){
   const status=(value(tool,"PublicationStatus")||value(tool,"Status")).toLowerCase();
   return !status||status==="published"||status==="active";
 }
-
 function splitItems(text){
   return String(text||"").split(/\r?\n|;/).map(x=>x.trim()).filter(Boolean);
 }
@@ -561,14 +529,12 @@ function makeList(elementId,text,numbered=false){
   const element=document.getElementById(elementId);
   element.replaceChildren();
   const items=splitItems(text);
-
   if(!items.length){
     const li=document.createElement("li");
     li.textContent="Information not provided.";
     element.appendChild(li);
     return;
   }
-
   items.forEach((item,index)=>{
     const li=document.createElement("li");
     const marker=document.createElement("span");
@@ -581,27 +547,29 @@ function makeList(elementId,text,numbered=false){
   });
 }
 
-/* EQUIPMENT IMAGE */
+/* EQUIPMENT IMAGE WITH AUTOMATIC PLACEHOLDER */
 function setEquipmentImage(url){
   const img=document.getElementById("equipmentImage");
-  const placeholder=document.getElementById("noEquipmentImage");
   const safe=safeUrl(url);
 
   img.classList.add("off");
-  placeholder.classList.remove("hidden");
   img.removeAttribute("src");
-
-  if(!safe)return;
+  img.dataset.fallback="no";
 
   img.onload=function(){
     img.classList.remove("off");
-    placeholder.classList.add("hidden");
   };
+
   img.onerror=function(){
-    img.classList.add("off");
-    placeholder.classList.remove("hidden");
+    if(img.dataset.fallback!=="yes"){
+      img.dataset.fallback="yes";
+      img.src=PLACEHOLDER_IMAGE;
+    }else{
+      img.classList.add("off");
+    }
   };
-  img.src=safe;
+
+  img.src=safe||PLACEHOLDER_IMAGE;
 }
 
 /* RESOURCE BUTTONS */
@@ -635,7 +603,6 @@ function openEquipmentDetail(tool,updateHistory=true){
   }
 
   document.documentElement.classList.add("qr-mode");
-
   document.getElementById("directorySection").classList.add("hidden");
   document.getElementById("detailLoading").classList.add("hidden");
   document.getElementById("detailSection").classList.remove("hidden");
@@ -681,7 +648,6 @@ function openEquipmentDetail(tool,updateHistory=true){
 
   setResourceButton("videoButton",value(tool,"VideoURL"));
   setResourceButton("pdfButton",value(tool,"PDFURL"));
-
   window.scrollTo({top:0,behavior:"auto"});
 }
 
@@ -689,7 +655,6 @@ function openEquipmentDetail(tool,updateHistory=true){
 function renderBranches(){
   const container=document.getElementById("branchGrid");
   container.replaceChildren();
-
   const names=[...new Set(allBranches.map(b=>value(b,"BranchName")).filter(Boolean))];
 
   names.forEach(name=>{
@@ -704,7 +669,6 @@ function renderBranches(){
     };
     container.appendChild(button);
   });
-
   document.getElementById("branchCount").textContent=names.length;
 }
 
@@ -712,21 +676,18 @@ function renderBranches(){
 function renderCategories(){
   const select=document.getElementById("categoryFilter");
   select.replaceChildren();
-
   const defaultOption=document.createElement("option");
   defaultOption.value="";
   defaultOption.textContent="All Categories";
   select.appendChild(defaultOption);
 
   const names=[...new Set(allCategories.map(c=>value(c,"CategoryName")).filter(Boolean))];
-
   names.forEach(name=>{
     const option=document.createElement("option");
     option.value=name;
     option.textContent=name;
     select.appendChild(option);
   });
-
   document.getElementById("categoryCount").textContent=names.length;
 }
 
@@ -743,7 +704,6 @@ function renderEquipment(){
     const id=value(tool,"EquipmentID").toLowerCase();
     const branch=value(tool,"BranchName");
     const cat=value(tool,"CategoryName");
-
     return (!selectedBranch||branch===selectedBranch)&&
       (!category||cat===category)&&
       (!query||name.includes(query)||id.includes(query));
@@ -772,26 +732,34 @@ function renderEquipment(){
       }
     };
 
+    /* AUTOMATIC IMAGE OR EMBEDDED PLACEHOLDER */
     const imageUrl=safeUrl(value(tool,"ImageURL"));
+    const img=document.createElement("img");
+    img.alt=value(tool,"EquipmentName");
+    img.loading="lazy";
+    img.dataset.fallback="no";
 
-    if(imageUrl){
-      const img=document.createElement("img");
-      img.alt=value(tool,"EquipmentName");
-      img.loading="lazy";
-      img.src=imageUrl;
-      img.onerror=function(){
+    img.onerror=function(){
+      if(img.dataset.fallback!=="yes"){
+        img.dataset.fallback="yes";
+        img.classList.add("placeholder-image");
+        img.src=PLACEHOLDER_IMAGE;
+      }else{
         const placeholder=document.createElement("div");
         placeholder.className="image-placeholder";
         placeholder.textContent="⚙";
         img.replaceWith(placeholder);
-      };
-      card.appendChild(img);
+      }
+    };
+
+    if(!imageUrl){
+      img.dataset.fallback="yes";
+      img.classList.add("placeholder-image");
+      img.src=PLACEHOLDER_IMAGE;
     }else{
-      const placeholder=document.createElement("div");
-      placeholder.className="image-placeholder";
-      placeholder.textContent="⚙";
-      card.appendChild(placeholder);
+      img.src=imageUrl;
     }
+    card.appendChild(img);
 
     const body=document.createElement("div");
     body.className="equipment-card-body";
@@ -829,7 +797,6 @@ function showPageError(message){
   document.getElementById("detailLoading").classList.add("hidden");
   document.getElementById("detailSection").classList.add("hidden");
   document.getElementById("directorySection").classList.add("hidden");
-
   const error=document.getElementById("pageError");
   error.textContent=message;
   error.classList.remove("hidden");
@@ -847,7 +814,6 @@ async function initializeWebsite(){
   if(isQRMode){
     document.getElementById("directorySection").classList.add("hidden");
     document.getElementById("detailLoading").classList.remove("hidden");
-    
     document.getElementById("headerTag").textContent="EQUIPMENT GUIDE";
   }else{
     document.getElementById("detailLoading").classList.add("hidden");
@@ -881,7 +847,6 @@ async function initializeWebsite(){
 
   }catch(error){
     console.error("Engineering Lab Buddy:",error);
-
     if(isQRMode){
       showPageError("Unable to load this equipment guide. "+error.message+" Please check your internet connection and refresh.");
     }else{
@@ -902,7 +867,6 @@ document.getElementById("categoryFilter").addEventListener("change",renderEquipm
 /* BROWSER BACK / FORWARD */
 window.addEventListener("popstate",function(){
   const id=(new URLSearchParams(location.search).get("id")||"").trim();
-
   if(id){
     const tool=findEquipment(id);
     if(tool){
