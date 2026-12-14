@@ -234,15 +234,8 @@ footer{
 
 <body>
 
-<header>
-  <div class="brand">
-    <img src="pg-logo.png" alt="PG Logo" class="logo">
-    <div class="brand-divider"></div>
-    <div>
-      <div class="brand-name">ENGINEERING <span>LAB BUDDY</span></div>
-      <div class="tagline">Learn the Tools. Understand the Machines.</div>
-    </div>
-  </div>
+
+  
 </header>
 
 <main>
@@ -480,7 +473,19 @@ function setResourceButton(id,url){
 }
 
 /* SHOW EQUIPMENT DETAIL */
-function openEquipmentDetail(tool){
+function openEquipmentDetail(tool){ // Keep the selected equipment ID in the URL.
+  const equipmentId = value(tool, "EquipmentID");
+
+  if (equipmentId) {
+    const currentUrl = new URL(window.location.href);
+    currentUrl.searchParams.set("id", equipmentId);
+
+    window.history.replaceState(
+      { equipmentId: equipmentId },
+      "",
+      currentUrl.toString()
+    );
+  }
   document.getElementById("directorySection").classList.add("hidden");
   document.getElementById("detailSection").classList.remove("hidden");
   document.getElementById("pageError").classList.add("hidden");
