@@ -291,7 +291,7 @@ footer strong{color:var(--orange2)}
 /* QR PAGE VISIBILITY FIX */
 html.qr-mode #directorySection{display:none!important}
 html.qr-mode #detailLoading{display:none!important}
-html.qr-mode #detailLoading.loading-visible{display:block!important}
+
 html.qr-mode #detailSection:not(.hidden){display:block!important}
 html.qr-mode #detailSection.hidden{display:none!important}
 html.qr-mode #pageError:not(.hidden){display:block!important}
@@ -847,7 +847,7 @@ async function initializeWebsite(){
   if(isQRMode){
     document.getElementById("directorySection").classList.add("hidden");
     document.getElementById("detailLoading").classList.remove("hidden");
-    document.getElementById("detailLoading").classList.add("loading-visible");
+    
     document.getElementById("headerTag").textContent="EQUIPMENT GUIDE";
   }else{
     document.getElementById("detailLoading").classList.add("hidden");
