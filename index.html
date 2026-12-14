@@ -230,6 +230,13 @@ footer{
   .card{padding:18px}
 }
 </style>
+
+<script>
+  if (new URLSearchParams(window.location.search).has("id")) {
+    document.documentElement.classList.add("qr-mode");
+  }
+</script>
+
 </head>
 
 <body>
